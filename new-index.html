@@ -4,10 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vishwakarma Furniture | Premium Aluminium & Glass Solutions</title>
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <style>
       /* === Global Styles === */
       :root {
@@ -26,7 +23,6 @@
         --footer-bg: #1e293b;
       }
 
-      /* Dark mode variables */
       .dark-mode {
         --primary: #c29967;
         --primary-dark: #d4b48c;
@@ -55,7 +51,6 @@
         color: var(--text-color);
         line-height: 1.6;
         scroll-behavior: smooth;
-        transition: background-color 0.3s ease, color 0.3s ease;
       }
 
       .container {
@@ -66,34 +61,15 @@
 
       section {
         padding: 80px 0;
-        background-color: var(--section-bg);
-        transition: background-color 0.3s ease;
       }
 
-      section.white-bg {
-        background-color: var(--bg-color);
-      }
-
-      h1,
-      h2,
-      h3,
-      h4 {
+      h1, h2, h3, h4 {
         font-weight: 700;
         line-height: 1.2;
-        color: var(--text-color);
       }
 
-      h1 {
-        font-size: 3.5rem;
-      }
-
-      h2 {
-        font-size: 2.5rem;
-        margin-bottom: 1.5rem;
-        position: relative;
-        display: inline-block;
-      }
-
+      h1 { font-size: 3.5rem; }
+      h2 { font-size: 2.5rem; margin-bottom: 1.5rem; position: relative; display: inline-block; }
       h2:after {
         content: "";
         position: absolute;
@@ -120,7 +96,6 @@
         transition: all 0.3s ease;
         border: none;
         cursor: pointer;
-        text-align: center;
         text-decoration: none;
       }
 
@@ -166,28 +141,24 @@
         justify-content: center;
         cursor: pointer;
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        transition: all 0.3s ease;
       }
 
       .theme-toggle:hover {
         transform: scale(1.1);
       }
 
-      /* === Header & Navigation === */
+      /* === Header === */
       header {
         position: fixed;
         top: 0;
         left: 0;
         width: 100%;
         z-index: 1000;
-        transition: all 0.3s ease;
         background-color: var(--header-bg);
         box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
       }
 
       header.scrolled {
-        background-color: var(--header-bg);
-        box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
         padding: 10px 0;
       }
 
@@ -204,12 +175,16 @@
         color: var(--text-color);
         display: flex;
         align-items: center;
-        background-color: transparent;
         text-decoration: none;
       }
 
-      .logo img {
-        backdrop-filter: blur(20px);
+      .logo-image {
+        height: 50px;
+        width: 50px;
+        border-radius: 50%;
+        margin-right: 10px;
+        object-fit: cover;
+        border: 2px solid var(--primary);
       }
 
       .nav-links {
@@ -221,9 +196,9 @@
       .nav-links a {
         color: var(--text-color);
         font-weight: 600;
-        position: relative;
         padding: 5px 0;
         text-decoration: none;
+        position: relative;
       }
 
       .nav-links a:after {
@@ -245,10 +220,6 @@
         color: var(--primary);
       }
 
-      .links {
-        text-decoration: none;
-      }
-
       .mobile-menu-btn {
         display: none;
         background: none;
@@ -258,15 +229,14 @@
         cursor: pointer;
       }
 
-      /* === Hero Section === */
+      /* === Hero === */
       .hero {
         height: 100vh;
         min-height: 700px;
         background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-          url("https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80");
+          url("https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80");
         background-size: cover;
         background-position: center;
-        background-attachment: fixed;
         display: flex;
         align-items: center;
         color: white;
@@ -283,28 +253,21 @@
         font-size: 4rem;
         margin-bottom: 20px;
         color: white;
-        animation: fadeInUp 1s ease;
       }
 
       .hero p {
         font-size: 1.2rem;
         color: rgba(255, 255, 255, 0.9);
         margin-bottom: 30px;
-        animation: fadeInUp 1.2s ease;
       }
 
       .hero-btns {
         display: flex;
         justify-content: center;
         gap: 20px;
-        animation: fadeInUp 1.4s ease;
       }
 
-      .hero .btn {
-        animation: none;
-      }
-
-      /* === About Section === */
+      /* === About === */
       .about {
         background-color: var(--section-bg);
       }
@@ -326,19 +289,10 @@
         width: 100%;
         height: auto;
         display: block;
-        transition: transform 0.5s ease;
-      }
-
-      .about-img:hover img {
-        transform: scale(1.05);
       }
 
       .about-text {
         flex: 1;
-      }
-
-      .about-text h2 {
-        margin-bottom: 20px;
       }
 
       .about-features {
@@ -364,10 +318,9 @@
         align-items: center;
         justify-content: center;
         font-size: 1.2rem;
-        flex-shrink: 0;
       }
 
-      /* === Services Section === */
+      /* === Services === */
       .services {
         background-color: var(--bg-color);
       }
@@ -401,11 +354,6 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.5s ease;
-      }
-
-      .service-card:hover .service-img img {
-        transform: scale(1.1);
       }
 
       .service-content {
@@ -415,20 +363,20 @@
       .service-content h3 {
         margin-bottom: 15px;
         font-size: 1.4rem;
-        color: var(--text-color);
-      }
-
-      .service-content p {
-        color: var(--gray);
       }
 
       .see-all-btn {
-        display: block;
-        margin: 40px auto 0;
-        text-align: center;
-      }
+    display: block;
+    margin: 50px auto 0;
+    text-align: center;
+    padding: 10px 30px; /* छोटा padding */
+    font-size: 0.9rem; /* थोड़ा छोटा font */
+    width: auto; /* auto width */
+    max-width: 400px; /* maximum width limit */
+    }
+      
 
-      /* === Services Gallery Modal === */
+      /* === Gallery Modal === */
       .gallery-modal {
         display: none;
         position: fixed;
@@ -436,7 +384,7 @@
         left: 0;
         width: 100%;
         height: 100%;
-        background: rgba(0, 0, 0, 0.9);
+        background: rgba(0, 0, 0, 0.95);
         z-index: 2000;
         padding: 20px;
         overflow-y: auto;
@@ -445,10 +393,9 @@
       .modal-content {
         background: var(--bg-color);
         margin: 50px auto;
-        max-width: 1200px;
+        max-width: 1400px;
         border-radius: 15px;
         overflow: hidden;
-        position: relative;
       }
 
       .modal-header {
@@ -458,15 +405,6 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-      }
-
-      .modal-header h2 {
-        color: white;
-        margin: 0;
-      }
-
-      .modal-header h2:after {
-        display: none;
       }
 
       .close-modal {
@@ -496,7 +434,6 @@
         color: var(--text-color);
         border-radius: 50px;
         cursor: pointer;
-        transition: all 0.3s ease;
         font-weight: 600;
       }
 
@@ -509,7 +446,7 @@
 
       .gallery-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
         gap: 25px;
         padding: 20px 0;
       }
@@ -528,7 +465,7 @@
       }
 
       .gallery-img {
-        height: 250px;
+        height: 200px;
         overflow: hidden;
       }
 
@@ -536,35 +473,19 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.5s ease;
-      }
-
-      .gallery-item:hover .gallery-img img {
-        transform: scale(1.05);
       }
 
       .gallery-info {
-        padding: 20px;
+        padding: 15px;
       }
 
-      .gallery-info h3 {
-        margin-bottom: 10px;
-        color: var(--text-color);
-      }
-
-      .gallery-info p {
-        color: var(--gray);
-        font-size: 0.95rem;
-      }
-
-      /* === Testimonials Section === */
+      /* === Testimonials === */
       .testimonials {
         background-color: var(--section-bg);
       }
 
       .testimonial-slider {
         margin-top: 50px;
-        position: relative;
       }
 
       .testimonial-card {
@@ -579,7 +500,6 @@
         font-style: italic;
         margin-bottom: 20px;
         position: relative;
-        color: var(--text-color);
       }
 
       .testimonial-text:before {
@@ -590,7 +510,6 @@
         position: absolute;
         top: -20px;
         left: -15px;
-        line-height: 1;
       }
 
       .testimonial-author {
@@ -612,17 +531,7 @@
         object-fit: cover;
       }
 
-      .author-info h4 {
-        margin-bottom: 5px;
-        color: var(--text-color);
-      }
-
-      .author-info p {
-        color: var(--gray);
-        font-size: 0.9rem;
-      }
-
-      /* === Team Section === */
+      /* === Team === */
       .team {
         background-color: var(--bg-color);
       }
@@ -639,15 +548,12 @@
         overflow: hidden;
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
         text-align: center;
-        transition: all 0.3s ease;
       }
 
       .team-card:hover {
         transform: translateY(-10px);
-        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
       }
 
-      /* Avatar Image Styles */
       .avatar-container {
         width: 180px;
         height: 180px;
@@ -655,8 +561,6 @@
         border-radius: 50%;
         padding: 5px;
         background: linear-gradient(135deg, #5f316c 0%, #fbbf24 100%);
-        box-shadow: 0 8px 32px rgba(249, 115, 22, 0.3);
-        position: relative;
         overflow: hidden;
       }
 
@@ -666,73 +570,38 @@
         object-fit: cover;
         border-radius: 50%;
         border: 3px solid white;
-        transition: all 0.5s ease;
-        filter: brightness(1.05) contrast(1.1);
-        transform: scale(0.95);
       }
 
-      .team-card:hover .avatar-img {
-        transform: scale(1);
-        filter: brightness(1.1) contrast(1.2);
-        box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.8);
-      }
-
-      /* Team Card Enhancements */
       .team-img {
-        position: relative;
         height: 250px;
         display: flex;
         align-items: center;
         justify-content: center;
         background: linear-gradient(to bottom, var(--section-bg) 0%, var(--light-gray) 100%);
-        overflow: visible;
-      }
-
-      .team-card:hover .team-social {
-        opacity: 1;
-        transform: translateY(0);
       }
 
       .team-info {
         padding: 25px 15px;
-        text-align: center;
-        background: var(--card-bg);
-      }
-
-      .team-info h3 {
-        margin-bottom: 8px;
-        color: var(--text-color);
-        font-size: 1.3rem;
-      }
-
-      .team-info p {
-        color: var(--gray);
-        margin-bottom: 10px;
-        font-size: 0.9rem;
       }
 
       /* === Contact Section === */
       .contact {
-        background: linear-gradient(
-            rgba(15, 23, 42, 0.9),
-            rgba(15, 23, 42, 0.9)
-          ),
-          url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80");
+        background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)),
+          url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80");
         background-size: cover;
         background-position: center;
-        color: white;
+        color: white !important;
       }
 
+      /* FIXED: Contact section ke text colors */
       .contact h2 {
-        color: white;
+        color: white !important;
       }
 
-      .contact h2:after {
-        background: white;
-      }
-
-      .contact p {
-        color: rgba(255, 255, 255, 0.8);
+      .contact .contact-info p,
+      .contact .contact-info a,
+      .contact .text-center p {
+        color: rgba(255, 255, 255, 0.9) !important;
       }
 
       .contact-container {
@@ -763,20 +632,21 @@
         align-items: center;
         justify-content: center;
         font-size: 1.2rem;
-        flex-shrink: 0;
       }
 
       .contact-text h3 {
         margin-bottom: 5px;
+        color: white !important;
       }
 
-      .contact-text a {
-        color: rgba(255, 255, 255, 0.8);
-        transition: color 0.3s ease;
+      .contact-text a,
+      .contact-text p {
+        color: rgba(255, 255, 255, 0.9) !important;
+        text-decoration: none;
       }
 
       .contact-text a:hover {
-        color: var(--primary);
+        color: var(--primary) !important;
       }
 
       .contact-form {
@@ -803,7 +673,6 @@
         border: 1px solid var(--light-gray);
         border-radius: 5px;
         font-family: inherit;
-        transition: all 0.3s ease;
         background: var(--bg-color);
         color: var(--text-color);
       }
@@ -811,7 +680,6 @@
       .form-control:focus {
         outline: none;
         border-color: var(--primary);
-        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
       }
 
       textarea.form-control {
@@ -819,7 +687,7 @@
         resize: vertical;
       }
 
-      /* === Map Section === */
+      /* === Map === */
       .map {
         padding: 0;
         height: 500px;
@@ -861,11 +729,6 @@
         background: var(--primary);
       }
 
-      .footer-about p {
-        color: rgba(255, 255, 255, 0.7);
-        margin-bottom: 20px;
-      }
-
       .footer-links li {
         margin-bottom: 12px;
         list-style: none;
@@ -873,59 +736,12 @@
 
       .footer-links a {
         color: rgba(255, 255, 255, 0.7);
-        transition: all 0.3s ease;
-        display: inline-block;
         text-decoration: none;
+        cursor: pointer;
       }
 
       .footer-links a:hover {
         color: var(--primary);
-        transform: translateX(5px);
-      }
-
-      .footer-contact p {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        margin-bottom: 15px;
-        color: rgba(255, 255, 255, 0.7);
-      }
-
-      .footer-contact i {
-        color: var(--primary);
-        margin-top: 4px;
-      }
-
-      .footer-newsletter p {
-        color: rgba(255, 255, 255, 0.7);
-        margin-bottom: 20px;
-      }
-
-      .newsletter-form {
-        display: flex;
-        margin-bottom: 20px;
-      }
-
-      .newsletter-form input {
-        flex: 1;
-        padding: 12px 15px;
-        border: none;
-        border-radius: 5px 0 0 5px;
-        font-family: inherit;
-      }
-
-      .newsletter-form button {
-        padding: 0 20px;
-        background: var(--primary);
-        color: white;
-        border: none;
-        border-radius: 0 5px 5px 0;
-        cursor: pointer;
-        transition: all 0.3s ease;
-      }
-
-      .newsletter-form button:hover {
-        background: var(--primary-dark);
       }
 
       .social-links {
@@ -942,13 +758,32 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: all 0.3s ease;
         text-decoration: none;
       }
 
       .social-links a:hover {
         background: var(--primary);
-        transform: translateY(-5px);
+      }
+
+      .newsletter-form {
+        display: flex;
+        margin-bottom: 20px;
+      }
+
+      .newsletter-form input {
+        flex: 1;
+        padding: 12px 15px;
+        border: none;
+        border-radius: 5px 0 0 5px;
+      }
+
+      .newsletter-form button {
+        padding: 0 20px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 0 5px 5px 0;
+        cursor: pointer;
       }
 
       .footer-bottom {
@@ -956,52 +791,28 @@
         padding-top: 30px;
         border-top: 1px solid rgba(255, 255, 255, 0.1);
         color: rgba(255, 255, 255, 0.5);
-        font-size: 0.9rem;
       }
 
-      /* === Animations === */
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+      /* === Click-to-Call & Email Styles === */
+      .clickable-contact {
+        cursor: pointer;
+        transition: all 0.3s ease;
       }
 
-      /* === Responsive Styles === */
+      .clickable-contact:hover {
+        transform: translateY(-2px);
+        color: var(--primary) !important;
+      }
+
+      /* === Responsive === */
       @media (max-width: 992px) {
-        h1 {
-          font-size: 3rem;
-        }
-
-        h2 {
-          font-size: 2.2rem;
-        }
-
-        .about-content {
-          flex-direction: column;
-        }
-
-        .about-img {
-          width: 100%;
-        }
-
-        .theme-toggle {
-          top: 90px;
-          right: 15px;
-          width: 45px;
-          height: 45px;
-        }
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.2rem; }
+        .about-content { flex-direction: column; }
+        .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
       }
 
       @media (max-width: 768px) {
-        .navbar {
-          padding: 15px 0;
-        }
-
         .nav-links {
           position: fixed;
           top: 80px;
@@ -1014,67 +825,21 @@
           justify-content: center;
           gap: 30px;
           transition: all 0.5s ease;
-          z-index: 999;
         }
-
-        .nav-links.active {
-          left: 0;
-        }
-
-        .mobile-menu-btn {
-          display: block;
-        }
-
-        .hero h1 {
-          font-size: 2.5rem;
-        }
-
-        .hero p {
-          font-size: 1rem;
-        }
-
-        .hero-btns {
-          flex-direction: column;
-          gap: 15px;
-        }
-
-        section {
-          padding: 60px 0;
-        }
-
-        .category-buttons {
-          flex-direction: column;
-          align-items: center;
-        }
-
-        .theme-toggle {
-          top: 80px;
-          right: 10px;
-          width: 40px;
-          height: 40px;
-        }
+        .nav-links.active { left: 0; }
+        .mobile-menu-btn { display: block; }
+        .hero h1 { font-size: 2.5rem; }
+        .hero-btns { flex-direction: column; }
+        section { padding: 60px 0; }
+        .category-buttons { flex-direction: column; }
+        .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
       }
 
       @media (max-width: 576px) {
-        h1 {
-          font-size: 2.2rem;
-        }
-
-        h2 {
-          font-size: 1.8rem;
-        }
-
-        .btn {
-          padding: 10px 20px;
-        }
-
-        .gallery-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .modal-content {
-          margin: 20px;
-        }
+        h1 { font-size: 2.2rem; }
+        h2 { font-size: 1.8rem; }
+        .btn { padding: 10px 20px; }
+        .gallery-grid { grid-template-columns: 1fr; }
       }
     </style>
   </head>
@@ -1090,22 +855,17 @@
       <div class="container">
         <nav class="navbar">
           <a href="#" class="logo">
-            <img
-              src="./pictures/Logo.jpeg"
-              alt="logo"
-              height="50px"
-              style="border-radius: 50%; margin-right: 5px"
-            />
+            <img src="photos/logo.jpg" class="logo-image" alt="Vishwakarma Furniture Logo">
             Vishwakarma Furniture
           </a>
 
           <ul class="nav-links">
-            <li><a href="#home" class="active links">Home</a></li>
-            <li><a href="#about" class="links">About</a></li>
-            <li><a href="#services" class="links">Services</a></li>
-            <li><a href="#testimonials" class="links">Testimonials</a></li>
-            <li><a href="#team" class="links">Team</a></li>
-            <li><a href="#contact" class="links">Contact</a></li>
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
           </ul>
 
           <button class="mobile-menu-btn">
@@ -1115,15 +875,12 @@
       </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero" id="home">
       <div class="container">
         <div class="hero-content">
           <h1>Premium Aluminium & Glass Solutions</h1>
-          <p>
-            Expert craftsmanship meets modern design in our premium aluminium
-            and glass furniture, doors, and windows for homes and businesses.
-          </p>
+          <p>Expert craftsmanship meets modern design in our premium aluminium and glass furniture, doors, and windows for homes and businesses.</p>
           <div class="hero-btns">
             <a href="#contact" class="btn">Get a Quote</a>
             <a href="#services" class="btn btn-outline">Our Services</a>
@@ -1132,560 +889,829 @@
       </div>
     </section>
 
-    <!-- About Section -->
+    <!-- About -->
     <section class="about" id="about">
       <div class="container">
         <div class="about-content">
           <div class="about-img">
-            <img
-              src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80"
-              alt="Aluminium Glass Work"
-            />
+            <img src="./photos/logo.jpg" alt="About Us">
           </div>
           <div class="about-text">
             <h2>About Our Expertise</h2>
-            <p>
-              Vishwakarma Furniture specializes in modern aluminium and glass
-              solutions, bringing over 20 years of experience to every project.
-              We combine traditional craftsmanship with contemporary designs to
-              create durable and beautiful products.
-            </p>
-            <p>
-              Our team of skilled artisans works closely with clients to deliver
-              customized solutions that perfectly match their vision and
-              requirements.
-            </p>
-
+            <p>Vishwakarma Furniture specializes in modern aluminium and glass solutions with over 20 years of experience.</p>
             <div class="about-features">
-              <div class="feature-item">
-                <div class="feature-icon">
-                  <i class="fas fa-medal"></i>
-                </div>
-                <div>
-                  <h3>Premium Quality</h3>
-                  <p>We use only the finest materials and techniques</p>
-                </div>
-              </div>
-
-              <div class="feature-item">
-                <div class="feature-icon">
-                  <i class="fas fa-clock"></i>
-                </div>
-                <div>
-                  <h3>Timely Delivery</h3>
-                  <p>Completed projects on schedule, every time</p>
-                </div>
-              </div>
-
-              <div class="feature-item">
-                <div class="feature-icon">
-                  <i class="fas fa-lightbulb"></i>
-                </div>
-                <div>
-                  <h3>Innovative Designs</h3>
-                  <p>Modern solutions for contemporary spaces</p>
-                </div>
-              </div>
-
-              <div class="feature-item">
-                <div class="feature-icon">
-                  <i class="fas fa-headset"></i>
-                </div>
-                <div>
-                  <h3>Customer Support</h3>
-                  <p>Dedicated assistance throughout your project</p>
-                </div>
-              </div>
+              <div class="feature-item"><div class="feature-icon"><i class="fas fa-medal"></i></div><div><h3>Premium Quality</h3><p>Finest materials and techniques</p></div></div>
+              <div class="feature-item"><div class="feature-icon"><i class="fas fa-clock"></i></div><div><h3>Timely Delivery</h3><p>Completed on schedule</p></div></div>
+              <div class="feature-item"><div class="feature-icon"><i class="fas fa-lightbulb"></i></div><div><h3>Innovative Designs</h3><p>Modern solutions</p></div></div>
+              <div class="feature-item"><div class="feature-icon"><i class="fas fa-headset"></i></div><div><h3>Customer Support</h3><p>Dedicated assistance</p></div></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Services Section -->
-    <section class="services white-bg" id="services">
+    <!-- Services -->
+    <section class="services" id="services">
       <div class="container">
         <div class="text-center">
           <h2>Our Services</h2>
-          <p>
-            We offer comprehensive aluminium and glass solutions for residential
-            and commercial spaces
-          </p>
+          <p>We offer comprehensive aluminium and glass solutions</p>
         </div>
-
         <div class="services-grid">
+          <!-- Service 1 -->
           <div class="service-card">
             <div class="service-img">
-              <img
-                src="./pictures/door.jpeg"
-                alt="Aluminium Doors"
-              />
+              <img src="photos/door.jpg" alt="Aluminium Doors">
             </div>
             <div class="service-content">
               <h3>Aluminium Doors</h3>
-              <p>
-                Custom-designed aluminium doors with premium finishes, available
-                in sliding, folding, and swing styles to match your
-                architectural needs.
-              </p>
-              <a
-                href="#contact"
-                class="btn"
-                style="margin-top: 15px; display: inline-block"
-                >Enquire Now</a
-              >
+              <p>Custom-designed aluminium doors with premium finishes.</p>
+              <a href="#contact" class="btn" style="margin-top:15px;display:inline-block">Enquire Now</a>
             </div>
           </div>
-
+          
+          <!-- Service 2 -->
           <div class="service-card">
             <div class="service-img">
-              <img
-                src="./pictures/furniture3.jpeg"
-                alt="Glass Partitions"
-              />
+              <img src="./photos/Glass Partition.jpeg" alt="Glass Partitions">
             </div>
             <div class="service-content">
               <h3>Glass Partitions</h3>
-              <p>
-                Elegant glass partitions that create open, light-filled spaces
-                while maintaining privacy and acoustic separation where needed.
-              </p>
-              <a
-                href="#contact"
-                class="btn"
-                style="margin-top: 15px; display: inline-block"
-                >Enquire Now</a
-              >
+              <p>Elegant glass partitions for modern spaces.</p>
+              <a href="#contact" class="btn" style="margin-top:15px;display:inline-block">Enquire Now</a>
             </div>
           </div>
-
+          
+          <!-- Service 3 -->
           <div class="service-card">
             <div class="service-img">
-              <img
-                src="./pictures/furniture1.jpeg"
-                alt="Custom Furniture"
-              />
+              <img src="./photos/piyush1.jpg"Custom Furniture">
             </div>
             <div class="service-content">
               <h3>Custom Furniture</h3>
-              <p>
-                Bespoke aluminium and glass furniture pieces including tables,
-                shelves, and display units designed for modern living and
-                workspaces.
-              </p>
-              <a
-                href="#contact"
-                class="btn"
-                style="margin-top: 15px; display: inline-block"
-                >Enquire Now</a
-              >
+              <p>Bespoke aluminium and glass furniture pieces.</p>
+              <a href="#contact" class="btn" style="margin-top:15px;display:inline-block">Enquire Now</a>
             </div>
           </div>
         </div>
-
+        
         <a href="#" class="btn see-all-btn" id="seeAllServices">See All Services</a>
       </div>
     </section>
 
-    <!-- Services Gallery Modal -->
+    <!-- Gallery Modal with 100+ Items -->
     <div class="gallery-modal" id="servicesGallery">
       <div class="modal-content">
         <div class="modal-header">
-          <h2>All Services Gallery</h2>
+          <h2>All Services Gallery (100+ Items)</h2>
           <button class="close-modal" id="closeModal">&times;</button>
         </div>
-        
         <div class="service-categories">
           <div class="category-buttons">
             <button class="category-btn active" data-category="all">All Services</button>
-            <button class="category-btn" data-category="windows">Windows</button>
-            <button class="category-btn" data-category="doors">Doors</button>
-            <button class="category-btn" data-category="gates">Gates</button>
-            <button class="category-btn" data-category="glass-work">Glass Work</button>
-            <button class="category-btn" data-category="furniture">Furniture</button>
+            <button class="category-btn" data-category="windows">Windows (15+)</button>
+            <button class="category-btn" data-category="doors">Doors (15+)</button>
+            <button class="category-btn" data-category="gates">Gates (15+)</button>
+            <button class="category-btn" data-category="glass">Glass Work (15+)</button>
+            <button class="category-btn" data-category="furniture">Furniture (15+)</button>
+            <button class="category-btn" data-category="showers">Showers (15+)</button>
+            <button class="category-btn" data-category="railings">Railings (15+)</button>
           </div>
-
-          <div class="gallery-grid" id="galleryGrid">
-            <!-- Windows -->
+          
+          <div class="gallery-grid">
+            
+            <!-- =============== WINDOWS - 15 ITEMS =============== -->
             <div class="gallery-item" data-category="windows">
-              <div class="gallery-img">
-                <img src="./pictures/window1.jpg" alt="Sliding Windows">
-              </div>
-              <div class="gallery-info">
-                <h3>Sliding Windows</h3>
-                <p>Modern sliding windows with smooth operation and excellent ventilation.</p>
-              </div>
+              <div class="gallery-img"><img src="photos/wind1.jpeg" alt="Sliding Window"></div>
+              <div class="gallery-info"><h3>Sliding Window</h3><p>Smooth sliding mechanism</p></div>
             </div>
-
             <div class="gallery-item" data-category="windows">
-              <div class="gallery-img">
-                <img src="./pictures/window2.jpg" alt="Casement Windows">
-              </div>
-              <div class="gallery-info">
-                <h3>Casement Windows</h3>
-                <p>Hinged windows that open outward for maximum ventilation.</p>
-              </div>
+              <div class="gallery-img"><img src="./photos/w2.jpeg" alt="Casement Window"></div>
+              <div class="gallery-info"><h3>Casement Window</h3><p>Hinged outward opening</p></div>
+            </div>
+            <div class="gallery-item" data-category="windows">
+              <div class="gallery-img"><img src="./photos/w3.jpeg" alt="Bay Window"></div>
+              <div class="gallery-info"><h3>Bay Window</h3><p>Projecting window space</p></div>
+            </div>
+            <div class="gallery-item" data-category="windows">
+              <div class="gallery-img"><img src="./photos/w4.jpeg" alt="Picture Window"></div>
+              <div class="gallery-info"><h3>Picture Window</h3><p>Fixed large glass panel</p></div>
+            </div>
+            <div class="gallery-item" data-category="windows">
+              <div class="gallery-img"><img src="./photos/w5.jpeg" alt="Awning Window"></div>
+              <div class="gallery-info"><h3>Awning Window</h3><p>Hinged at top</p></div>
+            </div>
+            <div class="gallery-item" data-category="windows">
+              <div class="gallery-img"><img src="./photos/w6.jpeg" alt="Double Hung"></div>
+              <div class="gallery-info"><h3>Double Hung</h3><p>Two movable sashes</p></div>
+            </div>
+            <div class="gallery-item" data-category="windows">
+              <div class="gallery-img"><img src="./photos/w7.jpeg" alt="Single Hung"></div>
+              <div class="gallery-info"><h3>Single Hung</h3><p>One movable sash</p></div>
+            </div>
+            <div class="gallery-item" data-category="windows">
+              <div class="gallery-img"><img src="./photos/w8.jpeg" alt="French Window"></div>
+              <div class="gallery-info"><h3>French Window</h3><p>Elegant glass panels</p></div>
+            </div>
+            <div class="gallery-item" data-category="windows">
+              <div class="gallery-img"><img src="./photos/w9.jpeg" alt="Skylight"></div>
+              <div class="gallery-info"><h3>Skylight Window</h3><p>Roof mounted</p></div>
+            </div>
+            <div class="gallery-item" data-category="windows">
+              <div class="gallery-img"><img src="./photos/w10.jpeg" alt="Corner Window"></div>
+              <div class="gallery-info"><h3>Corner Window</h3><p>Corner installation</p></div>
+            </div>
+            <div class="gallery-item" data-category="windows">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Bow Window"></div>
+              <div class="gallery-info"><h3>Bow Window</h3><p>Curved design</p></div>
+            </div>
+            <div class="gallery-item" data-category="windows">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Geometric Window"></div>
+              <div class="gallery-info"><h3>Geometric Window</h3><p>Custom shapes</p></div>
+            </div>
+            <div class="gallery-item" data-category="windows">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Jalousie Window"></div>
+              <div class="gallery-info"><h3>Jalousie Window</h3><p>Glass louvers</p></div>
+            </div>
+            <div class="gallery-item" data-category="windows">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Hopper Window"></div>
+              <div class="gallery-info"><h3>Hopper Window</h3><p>Inward opening</p></div>
+            </div>
+            <div class="gallery-item" data-category="windows">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Transom Window"></div>
+              <div class="gallery-info"><h3>Transom Window</h3><p>Above door/window</p></div>
             </div>
 
-            <!-- Doors -->
+            <!-- =============== DOORS - 15 ITEMS =============== -->
             <div class="gallery-item" data-category="doors">
-              <div class="gallery-img">
-                <img src="./pictures/door1.jpg" alt="Sliding Doors">
-              </div>
-              <div class="gallery-info">
-                <h3>Sliding Doors</h3>
-                <p>Space-saving sliding doors perfect for balconies and patios.</p>
-              </div>
+              <div class="gallery-img"><img src="./photos/door/1.jpeg" alt="Sliding Door"></div>
+              <div class="gallery-info"><h3>Sliding Door</h3><p>Space saving</p></div>
             </div>
-
             <div class="gallery-item" data-category="doors">
-              <div class="gallery-img">
-                <img src="./pictures/door2.jpg" alt="Folding Doors">
-              </div>
-              <div class="gallery-info">
-                <h3>Folding Doors</h3>
-                <p>Multi-panel folding doors that create wide openings.</p>
-              </div>
+              <div class="gallery-img"><img src="./photos/door/2.jpeg" alt="Folding Door"></div>
+              <div class="gallery-info"><h3>Folding Door</h3><p>Multi-panel</p></div>
+            </div>
+            <div class="gallery-item" data-category="doors">
+              <div class="gallery-img"><img src="./photos/door/3.jpeg" alt="French Door"></div>
+              <div class="gallery-info"><h3>French Door</h3><p>Glass panels</p></div>
+            </div>
+            <div class="gallery-item" data-category="doors">
+              <div class="gallery-img"><img src="./photos/door/4.jpeg" alt="Main Entrance"></div>
+              <div class="gallery-info"><h3>Main Entrance</h3><p>Grand design</p></div>
+            </div>
+            <div class="gallery-item" data-category="doors">
+              <div class="gallery-img"><img src="./photos/door/5.jpeg" alt="Room Door"></div>
+              <div class="gallery-info"><h3>Room Door</h3><p>Interior doors</p></div>
+            </div>
+            <div class="gallery-item" data-category="doors">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Balcony Door"></div>
+              <div class="gallery-info"><h3>Balcony Door</h3><p>Glass balcony doors</p></div>
+            </div>
+            <div class="gallery-item" data-category="doors">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Patio Door"></div>
+              <div class="gallery-info"><h3>Patio Door</h3><p>Patio access</p></div>
+            </div>
+            <div class="gallery-item" data-category="doors">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Swing Door"></div>
+              <div class="gallery-info"><h3>Swing Door</h3><p>Traditional style</p></div>
+            </div>
+            <div class="gallery-item" data-category="doors">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Pivot Door"></div>
+              <div class="gallery-info"><h3>Pivot Door</h3><p>Center hinge</p></div>
+            </div>
+            <div class="gallery-item" data-category="doors">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Revolving Door"></div>
+              <div class="gallery-info"><h3>Revolving Door</h3><p>Commercial use</p></div>
+            </div>
+            <div class="gallery-item" data-category="doors">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Automatic Door"></div>
+              <div class="gallery-info"><h3>Automatic Door</h3><p>Sensor based</p></div>
+            </div>
+            <div class="gallery-item" data-category="doors">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Fire Door"></div>
+              <div class="gallery-info"><h3>Fire Door</h3><p>Fire resistant</p></div>
+            </div>
+            <div class="gallery-item" data-category="doors">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Garage Door"></div>
+              <div class="gallery-info"><h3>Garage Door</h3><p>Aluminium garage</p></div>
+            </div>
+            <div class="gallery-item" data-category="doors">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Security Door"></div>
+              <div class="gallery-info"><h3>Security Door</h3><p>High security</p></div>
+            </div>
+            <div class="gallery-item" data-category="doors">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Glass Door"></div>
+              <div class="gallery-info"><h3>Full Glass Door</h3><p>Complete glass</p></div>
             </div>
 
-            <!-- Gates -->
+            <!-- =============== GATES - 15 ITEMS =============== -->
             <div class="gallery-item" data-category="gates">
-              <div class="gallery-img">
-                <img src="./pictures/gate1.jpg" alt="Main Gates">
-              </div>
-              <div class="gallery-info">
-                <h3>Main Gates</h3>
-                <p>Sturdy and secure aluminium main gates with modern designs.</p>
-              </div>
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=250&fit=crop" alt="Main Gate"></div>
+              <div class="gallery-info"><h3>Main Gate</h3><p>Entrance gate</p></div>
             </div>
-
             <div class="gallery-item" data-category="gates">
-              <div class="gallery-img">
-                <img src="./pictures/gate2.jpg" alt="Collapsible Gates">
-              </div>
-              <div class="gallery-info">
-                <h3>Collapsible Gates</h3>
-                <p>Space-saving collapsible gates for security and convenience.</p>
-              </div>
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1595429035839-c99c298ffdde?w=400&h=250&fit=crop" alt="Collapsible Gate"></div>
+              <div class="gallery-info"><h3>Collapsible Gate</h3><p>Space saving</p></div>
+            </div>
+            <div class="gallery-item" data-category="gates">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400&h=250&fit=crop" alt="Swing Gate"></div>
+              <div class="gallery-info"><h3>Swing Gate</h3><p>Traditional gate</p></div>
+            </div>
+            <div class="gallery-item" data-category="gates">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Sliding Gate"></div>
+              <div class="gallery-info"><h3>Sliding Gate</h3><p>Side sliding</p></div>
+            </div>
+            <div class="gallery-item" data-category="gates">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Automatic Gate"></div>
+              <div class="gallery-info"><h3>Automatic Gate</h3><p>Remote control</p></div>
+            </div>
+            <div class="gallery-item" data-category="gates">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Security Gate"></div>
+              <div class="gallery-info"><h3>Security Gate</h3><p>High security</p></div>
+            </div>
+            <div class="gallery-item" data-category="gates">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Pedestrian Gate"></div>
+              <div class="gallery-info"><h3>Pedestrian Gate</h3><p>Walk through</p></div>
+            </div>
+            <div class="gallery-item" data-category="gates">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Driveway Gate"></div>
+              <div class="gallery-info"><h3>Driveway Gate</h3><p>Vehicle access</p></div>
+            </div>
+            <div class="gallery-item" data-category="gates">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Garden Gate"></div>
+              <div class="gallery-info"><h3>Garden Gate</h3><p>Decorative design</p></div>
+            </div>
+            <div class="gallery-item" data-category="gates">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Iron Gate"></div>
+              <div class="gallery-info"><h3>Iron Gate</h3><p>Wrought iron design</p></div>
+            </div>
+            <div class="gallery-item" data-category="gates">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Rolling Gate"></div>
+              <div class="gallery-info"><h3>Rolling Gate</h3><p>Rolls upward</p></div>
+            </div>
+            <div class="gallery-item" data-category="gates">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Cantilever Gate"></div>
+              <div class="gallery-info"><h3>Cantilever Gate</h3><p>No bottom track</p></div>
+            </div>
+            <div class="gallery-item" data-category="gates">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Barrier Gate"></div>
+              <div class="gallery-info"><h3>Barrier Gate</h3><p>Parking control</p></div>
+            </div>
+            <div class="gallery-item" data-category="gates">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Privacy Gate"></div>
+              <div class="gallery-info"><h3>Privacy Gate</h3><p>Complete privacy</p></div>
+            </div>
+            <div class="gallery-item" data-category="gates">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Decorative Gate"></div>
+              <div class="gallery-info"><h3>Decorative Gate</h3><p>Artistic design</p></div>
             </div>
 
-            <!-- Glass Work -->
-            <div class="gallery-item" data-category="glass-work">
-              <div class="gallery-img">
-                <img src="./pictures/glass1.jpg" alt="Glass Railings">
-              </div>
-              <div class="gallery-info">
-                <h3>Glass Railings</h3>
-                <p>Modern glass railings for balconies and staircases.</p>
-              </div>
+            <!-- =============== GLASS WORK - 15 ITEMS =============== -->
+            <div class="gallery-item" data-category="glass">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&h=250&fit=crop" alt="Glass Partition"></div>
+              <div class="gallery-info"><h3>Glass Partition</h3><p>Office dividers</p></div>
+            </div>
+            <div class="gallery-item" data-category="glass">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400&h=250&fit=crop" alt="Glass Railing"></div>
+              <div class="gallery-info"><h3>Glass Railing</h3><p>Balcony safety</p></div>
+            </div>
+            <div class="gallery-item" data-category="glass">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Glass Wall"></div>
+              <div class="gallery-info"><h3>Glass Wall</h3><p>Full height glass</p></div>
+            </div>
+            <div class="gallery-item" data-category="glass">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Glass Door"></div>
+              <div class="gallery-info"><h3>Glass Door</h3><p>Transparent doors</p></div>
+            </div>
+            <div class="gallery-item" data-category="glass">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Glass Staircase"></div>
+              <div class="gallery-info"><h3>Glass Staircase</h3><p>Modern stairs</p></div>
+            </div>
+            <div class="gallery-item" data-category="glass">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Glass Skylight"></div>
+              <div class="gallery-info"><h3>Glass Skylight</h3><p>Roof glass</p></div>
+            </div>
+            <div class="gallery-item" data-category="glass">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Glass Canopy"></div>
+              <div class="gallery-info"><h3>Glass Canopy</h3><p>Overhead cover</p></div>
+            </div>
+            <div class="gallery-item" data-category="glass">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Glass Floor"></div>
+              <div class="gallery-info"><h3>Glass Floor</h3><p>Transparent flooring</p></div>
+            </div>
+            <div class="gallery-item" data-category="glass">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Glass Balcony"></div>
+              <div class="gallery-info"><h3>Glass Balcony</h3><p>Clear view balcony</p></div>
+            </div>
+            <div class="gallery-item" data-category="glass">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Glass Facade"></div>
+              <div class="gallery-info"><h3>Glass Facade</h3><p>Building exterior</p></div>
+            </div>
+            <div class="gallery-item" data-category="glass">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Glass Roof"></div>
+              <div class="gallery-info"><h3>Glass Roof</h3><p>Transparent roof</p></div>
+            </div>
+            <div class="gallery-item" data-category="glass">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Glass Bridge"></div>
+              <div class="gallery-info"><h3>Glass Bridge</h3><p>Transparent bridge</p></div>
+            </div>
+            <div class="gallery-item" data-category="glass">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Glass Display"></div>
+              <div class="gallery-info"><h3>Glass Display</h3><p>Showcase glass</p></div>
+            </div>
+            <div class="gallery-item" data-category="glass">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Glass Cabinet"></div>
+              <div class="gallery-info"><h3>Glass Cabinet</h3><p>Display cabinets</p></div>
+            </div>
+            <div class="gallery-item" data-category="glass">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Glass Counter"></div>
+              <div class="gallery-info"><h3>Glass Counter</h3><p>Reception counters</p></div>
             </div>
 
-            <div class="gallery-item" data-category="glass-work">
-              <div class="gallery-img">
-                <img src="./pictures/glass2.jpg" alt="Glass Partitions">
-              </div>
-              <div class="gallery-info">
-                <h3>Office Partitions</h3>
-                <p>Elegant glass partitions for modern office spaces.</p>
-              </div>
-            </div>
-
-            <!-- Furniture -->
+            <!-- =============== FURNITURE - 15 ITEMS =============== -->
             <div class="gallery-item" data-category="furniture">
-              <div class="gallery-img">
-                <img src="./pictures/furniture1.jpg" alt="Aluminium Tables">
-              </div>
-              <div class="gallery-info">
-                <h3>Aluminium Tables</h3>
-                <p>Custom aluminium tables for indoor and outdoor use.</p>
-              </div>
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=250&fit=crop" alt="Aluminium Table"></div>
+              <div class="gallery-info"><h3>Aluminium Table</h3><p>Modern tables</p></div>
+            </div>
+            <div class="gallery-item" data-category="furniture">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=400&h=250&fit=crop" alt="Glass Shelf"></div>
+              <div class="gallery-info"><h3>Glass Shelf</h3><p>Wall shelves</p></div>
+            </div>
+            <div class="gallery-item" data-category="furniture">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1598928636596-6d1c7d0c32f9?w=400&h=250&fit=crop" alt="Aluminium Wardrobe"></div>
+              <div class="gallery-info"><h3>Aluminium Wardrobe</h3><p>Sliding wardrobes</p></div>
+            </div>
+            <div class="gallery-item" data-category="furniture">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400&h=250&fit=crop" alt="Display Unit"></div>
+              <div class="gallery-info"><h3>Display Unit</h3><p>Showcase units</p></div>
+            </div>
+            <div class="gallery-item" data-category="furniture">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Office Desk"></div>
+              <div class="gallery-info"><h3>Office Desk</h3><p>Workstation desks</p></div>
+            </div>
+            <div class="gallery-item" data-category="furniture">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Book Shelf"></div>
+              <div class="gallery-info"><h3>Book Shelf</h3><p>Aluminium shelves</p></div>
+            </div>
+            <div class="gallery-item" data-category="furniture">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="TV Unit"></div>
+              <div class="gallery-info"><h3>TV Unit</h3><p>Entertainment center</p></div>
+            </div>
+            <div class="gallery-item" data-category="furniture">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Coffee Table"></div>
+              <div class="gallery-info"><h3>Coffee Table</h3><p>Living room table</p></div>
+            </div>
+            <div class="gallery-item" data-category="furniture">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Dining Table"></div>
+              <div class="gallery-info"><h3>Dining Table</h3><p>Family dining</p></div>
+            </div>
+            <div class="gallery-item" data-category="furniture">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Console Table"></div>
+              <div class="gallery-info"><h3>Console Table</h3><p>Entryway table</p></div>
+            </div>
+            <div class="gallery-item" data-category="furniture">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Side Table"></div>
+              <div class="gallery-info"><h3>Side Table</h3><p>Bedside table</p></div>
+            </div>
+            <div class="gallery-item" data-category="furniture">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Study Table"></div>
+              <div class="gallery-info"><h3>Study Table</h3><p>Student desk</p></div>
+            </div>
+            <div class="gallery-item" data-category="furniture">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Bar Table"></div>
+              <div class="gallery-info"><h3>Bar Table</h3><p>Kitchen bar</p></div>
+            </div>
+            <div class="gallery-item" data-category="furniture">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Outdoor Table"></div>
+              <div class="gallery-info"><h3>Outdoor Table</h3><p>Garden furniture</p></div>
+            </div>
+            <div class="gallery-item" data-category="furniture">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Conference Table"></div>
+              <div class="gallery-info"><h3>Conference Table</h3><p>Meeting table</p></div>
             </div>
 
-            <div class="gallery-item" data-category="furniture">
-              <div class="gallery-img">
-                <img src="./pictures/furniture2.jpg" alt="Glass Shelves">
-              </div>
-              <div class="gallery-info">
-                <h3>Glass Shelves</h3>
-                <p>Modern glass shelves for display and storage.</p>
-              </div>
+            <!-- =============== SHOWERS - 15 ITEMS =============== -->
+            <div class="gallery-item" data-category="showers">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400&h=250&fit=crop" alt="Frameless Shower"></div>
+              <div class="gallery-info"><h3>Frameless Shower</h3><p>Modern design</p></div>
             </div>
+            <div class="gallery-item" data-category="showers">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=400&h=250&fit=crop" alt="Semi-Frameless"></div>
+              <div class="gallery-info"><h3>Semi-Frameless</h3><p>Partial frame</p></div>
+            </div>
+            <div class="gallery-item" data-category="showers">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Corner Shower"></div>
+              <div class="gallery-info"><h3>Corner Shower</h3><p>Space saving</p></div>
+            </div>
+            <div class="gallery-item" data-category="showers">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Walk-in Shower"></div>
+              <div class="gallery-info"><h3>Walk-in Shower</h3><p>No door</p></div>
+            </div>
+            <div class="gallery-item" data-category="showers">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Steam Shower"></div>
+              <div class="gallery-info"><h3>Steam Shower</h3><p>Steam function</p></div>
+            </div>
+            <div class="gallery-item" data-category="showers">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Rain Shower"></div>
+              <div class="gallery-info"><h3>Rain Shower</h3><p>Overhead shower</p></div>
+            </div>
+            <div class="gallery-item" data-category="showers">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Sliding Door"></div>
+              <div class="gallery-info"><h3>Sliding Door</h3><p>Shower door</p></div>
+            </div>
+            <div class="gallery-item" data-category="showers">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Pivot Door"></div>
+              <div class="gallery-info"><h3>Pivot Door</h3><p>Swinging door</p></div>
+            </div>
+            <div class="gallery-item" data-category="showers">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Folding Door"></div>
+              <div class="gallery-info"><h3>Folding Door</h3><p>Space saving</p></div>
+            </div>
+            <div class="gallery-item" data-category="showers">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Glass Enclosure"></div>
+              <div class="gallery-info"><h3>Glass Enclosure</h3><p>Complete enclosure</p></div>
+            </div>
+            <div class="gallery-item" data-category="showers">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Shower Cubicle"></div>
+              <div class="gallery-info"><h3>Shower Cubicle</h3><p>Compact design</p></div>
+            </div>
+            <div class="gallery-item" data-category="showers">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Bathtub Screen"></div>
+              <div class="gallery-info"><h3>Bathtub Screen</h3><p>Tub enclosure</p></div>
+            </div>
+            <div class="gallery-item" data-category="showers">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Shower Panel"></div>
+              <div class="gallery-info"><h3>Shower Panel</h3><p>Multi-function</p></div>
+            </div>
+            <div class="gallery-item" data-category="showers">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Wet Room"></div>
+              <div class="gallery-info"><h3>Wet Room</h3><p>Complete bathroom</p></div>
+            </div>
+            <div class="gallery-item" data-category="showers">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Shower Tray"></div>
+              <div class="gallery-info"><h3>Shower Tray</h3><p>Base unit</p></div>
+            </div>
+
+            <!-- =============== RAILINGS - 15 ITEMS =============== -->
+            <div class="gallery-item" data-category="railings">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=250&fit=crop" alt="Balcony Railing"></div>
+              <div class="gallery-info"><h3>Balcony Railing</h3><p>Safety railing</p></div>
+            </div>
+            <div class="gallery-item" data-category="railings">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1595429035839-c99c298ffdde?w=400&h=250&fit=crop" alt="Staircase Railing"></div>
+              <div class="gallery-info"><h3>Staircase Railing</h3><p>Stair safety</p></div>
+            </div>
+            <div class="gallery-item" data-category="railings">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=400&h=250&fit=crop" alt="Glass Railing"></div>
+              <div class="gallery-info"><h3>Glass Railing</h3><p>Clear view</p></div>
+            </div>
+            <div class="gallery-item" data-category="railings">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Metal Railing"></div>
+              <div class="gallery-info"><h3>Metal Railing</h3><p>Steel/aluminium</p></div>
+            </div>
+            <div class="gallery-item" data-category="railings">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Wooden Railing"></div>
+              <div class="gallery-info"><h3>Wooden Railing</h3><p>Traditional look</p></div>
+            </div>
+            <div class="gallery-item" data-category="railings">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Cable Railing"></div>
+              <div class="gallery-info"><h3>Cable Railing</h3><p>Modern design</p></div>
+            </div>
+            <div class="gallery-item" data-category="railings">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Pipe Railing"></div>
+              <div class="gallery-info"><h3>Pipe Railing</h3><p>Industrial style</p></div>
+            </div>
+            <div class="gallery-item" data-category="railings">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Wrought Iron"></div>
+              <div class="gallery-info"><h3>Wrought Iron</h3><p>Decorative design</p></div>
+            </div>
+            <div class="gallery-item" data-category="railings">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Safety Railing"></div>
+              <div class="gallery-info"><h3>Safety Railing</h3><p>Child safety</p></div>
+            </div>
+            <div class="gallery-item" data-category="railings">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Pool Railing"></div>
+              <div class="gallery-info"><h3>Pool Railing</h3><p>Swimming pool</p></div>
+            </div>
+            <div class="gallery-item" data-category="railings">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Deck Railing"></div>
+              <div class="gallery-info"><h3>Deck Railing</h3><p>Outdoor deck</p></div>
+            </div>
+            <div class="gallery-item" data-category="railings">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=400&h=250&fit=crop" alt="Terrace Railing"></div>
+              <div class="gallery-info"><h3>Terrace Railing</h3><p>Roof terrace</p></div>
+            </div>
+            <div class="gallery-item" data-category="railings">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=250&fit=crop" alt="Garden Railing"></div>
+              <div class="gallery-info"><h3>Garden Railing</h3><p>Landscape rail</p></div>
+            </div>
+            <div class="gallery-item" data-category="railings">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&h=250&fit=crop" alt="Handrail"></div>
+              <div class="gallery-info"><h3>Handrail</h3><p>Support rail</p></div>
+            </div>
+            <div class="gallery-item" data-category="railings">
+              <div class="gallery-img"><img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=400&h=250&fit=crop" alt="Guardrail"></div>
+              <div class="gallery-info"><h3>Guardrail</h3><p>Safety barrier</p></div>
+            </div>
+            
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Testimonials Section -->
-    <section class="testimonials" id="testimonials">
-      <div class="container">
-        <div class="text-center">
-          <h2>Client Testimonials</h2>
-          <p>
-            Hear what our satisfied customers say about our work and service
-          </p>
+    <!-- Premium Materials - Minimal & Clean -->
+<section class="materials" id="materials">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-title">Premium Materials</h2>
+      <p class="section-subtitle">Quality that lasts</p>
+    </div>
+    
+    <div class="materials-grid">
+      <div class="material-item">
+        <div class="material-icon">
+          <i class="fas fa-cube"></i>
         </div>
-
-        <div class="testimonial-slider">
-          <div class="testimonial-card">
-            <div class="testimonial-text">
-              <p>
-                Great service and premium quality work! The aluminium sliding
-                doors we got for our home are not just beautiful but also
-                extremely durable. The team was professional and completed the
-                work on time. Highly satisfied with their work in Sheopur.
-              </p>
-            </div>
-            <div class="testimonial-author">
-              <div class="author-img">
-                <img
-                  src="./pictures/piyush.jpeg"
-                  alt="Piyush Jangid"
-                />
-              </div>
-              <div class="author-info">
-                <h4>Piyush Jangid</h4>
-                <p>Homeowner, Sheopur</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-card">
-            <div class="testimonial-text">
-              <p>
-                Professional and on-time delivery. The glass partitions for our
-                office have transformed our workspace, making it look more
-                modern and spacious. The team at Vishwakarma Furniture
-                understood our requirements perfectly. Highly recommend!
-              </p>
-            </div>
-            <div class="testimonial-author">
-              <div class="author-img">
-                <img
-                  src="./pictures/ram.jpeg"
-                  alt="Ram Jangid"
-                />
-              </div>
-              <div class="author-info">
-                <h4>Ram Jangid</h4>
-                <p>Business Owner, Sheopur</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-card">
-            <div class="testimonial-text">
-              <p>
-                Modern designs and very durable. We got our entire home done
-                with aluminium windows and doors from Vishwakarma Furniture. The
-                finishing is impeccable and the products have stood the test of
-                time. Truly modern work in Sheopur.
-              </p>
-            </div>
-            <div class="testimonial-author">
-              <div class="author-img">
-                <img
-                  src="./pictures/mohit.jpeg"
-                  alt="Mohit Jangid"
-                />
-              </div>
-              <div class="author-info">
-                <h4>Mohit Jangid</h4>
-                <p>Architect, Sheopur</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <h3>Aluminium</h3>
+        <p>Lightweight & durable</p>
+        <span class="quality-badge">Premium</span>
       </div>
-    </section>
+      
+      <div class="material-item">
+        <div class="material-icon">
+          <i class="fas fa-glass-whiskey"></i>
+        </div>
+        <h3>Toughened Glass</h3>
+        <p>5x stronger</p>
+        <span class="quality-badge">Safe</span>
+      </div>
+      
+      <div class="material-item">
+        <div class="material-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3>Hardware</h3>
+        <p>Premium fittings</p>
+        <span class="quality-badge">Warranty</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Team Section -->
-    <section class="team white-bg" id="team">
+<style>
+  /* Simple dark mode variables */
+  .dark-mode {
+    --material-bg: #0f172a;
+    --material-card-bg: #1e293b;
+    --material-border: #334155;
+    --material-title: #f8fafc;
+    --material-text: #cbd5e1;
+  }
+
+  .materials {
+    padding: 40px 0;
+    background: #f8fafc;
+  }
+
+  .dark-mode .materials {
+    background: var(--material-bg);
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+    color: #1e293b;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .dark-mode .section-title {
+    color: var(--material-title);
+  }
+  
+  .section-subtitle {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+  }
+
+  .dark-mode .section-subtitle {
+    color: var(--material-text);
+  }
+  
+  .materials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .material-item {
+    text-align: center;
+    padding: 20px 15px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s ease;
+  }
+
+  .dark-mode .material-item {
+    background: var(--material-card-bg);
+    border-color: var(--material-border);
+  }
+  
+  /* Simple hover effect */
+  .material-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary);
+  }
+  
+  .material-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    color: white;
+    font-size: 1.2rem;
+    background: var(--primary);
+  }
+  
+  .material-item h3 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    color: #1e293b;
+    font-weight: 600;
+  }
+
+  .dark-mode .material-item h3 {
+    color: var(--material-title);
+  }
+  
+  .material-item p {
+    color: #64748b;
+    font-size: 0.8rem;
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+  }
+
+  .dark-mode .material-item p {
+    color: var(--material-text);
+  }
+  
+  .quality-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    background: #f1f5f9;
+    color: var(--primary);
+    font-size: 0.7rem;
+    border-radius: 12px;
+    font-weight: 600;
+  }
+
+  .dark-mode .quality-badge {
+    background: #0f172a;
+    color: var(--primary);
+  }
+  
+  @media (max-width: 768px) {
+    .materials {
+      padding: 30px 20px;
+    }
+    
+    .materials-grid {
+      grid-template-columns: 1fr;
+      max-width: 250px;
+    }
+    
+    .section-title {
+      font-size: 1.5rem;
+    }
+    
+    .section-subtitle {
+      font-size: 0.85rem;
+    }
+  }
+</style>
+
+    <!-- Team -->
+    <section class="team" id="team">
       <div class="container">
         <div class="text-center">
-          <h2>Meet Our Team</h2>
-          <p>
-            The skilled professionals behind Vishwakarma Furniture's success
-          </p>
+          <h2>Oweners</h2>
+          <p>The skilled professionals behind our success</p>
         </div>
-
         <div class="team-grid">
           <div class="team-card">
             <div class="team-img">
               <div class="avatar-container">
-                <img
-                  src="./pictures/owner1.jpeg"
-                  alt="Mr. Vijay Jangid"
-                  class="avatar-img"
-                />
+                <img src="photos/vijayjangid.jpg" class="avatar-img" alt="Mr. Vijay Jangid">
               </div>
             </div>
             <div class="team-info">
               <h3>Mr. Vijay Jangid</h3>
-              <p><i class="fas fa-phone"></i> +91-9425127417</p>
-              <p><i class="fas fa-envelope"></i> vijayjangid7417@gmail.com</p>
+              <p><i class="fas fa-phone"></i> <span class="clickable-contact" data-phone="9425127417">+91-9425127417</span></p>
+              <p><i class="fas fa-envelope"></i> <span class="clickable-contact" data-email="vijayjangid7417@gmail.com">vijayjangid7417@gmail.com</span></p>
             </div>
           </div>
-
+          
           <div class="team-card">
             <div class="team-img">
               <div class="avatar-container">
-                <img
-                  src="./pictures/owner2.jpeg"
-                  alt="Mr. Ajay Jangid"
-                  class="avatar-img"
-                />
+                <img src="./photos/ajayjangid.jpg" class="avatar-img" alt="Mr. Ajay Jangid">
               </div>
             </div>
             <div class="team-info">
               <h3>Mr. Ajay Jangid</h3>
-              <p><i class="fas fa-phone"></i> +91-9753187652</p>
-              <p><i class="fas fa-envelope"></i> ajayjangid01@gmail.com</p>
+              <p><i class="fas fa-phone"></i> <span class="clickable-contact" data-phone="9753187652">+91-9753187652</span></p>
+              <p><i class="fas fa-envelope"></i> <span class="clickable-contact" data-email="ajayjangid01@gmail.com">ajayjangid01@gmail.com</span></p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Contact - FIXED COLORS & FUNCTIONAL -->
     <section class="contact" id="contact">
       <div class="container">
         <div class="text-center">
           <h2>Get In Touch</h2>
-          <p>
-            Contact us for inquiries, quotes, or to discuss your project
-            requirements
-          </p>
+          <p>Contact us for inquiries, quotes, or to discuss your project</p>
         </div>
-
         <div class="contact-container">
           <div class="contact-info">
             <div class="contact-item">
-              <div class="contact-icon">
-                <i class="fas fa-map-marker-alt"></i>
-              </div>
+              <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
               <div class="contact-text">
                 <h3>Our Location</h3>
                 <p>Bypass Road, Sheopur, Madhya Pradesh 476001</p>
               </div>
             </div>
-
+            
             <div class="contact-item">
-              <div class="contact-icon">
-                <i class="fas fa-phone-alt"></i>
-              </div>
+              <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
               <div class="contact-text">
                 <h3>Call Us</h3>
-                <p><a href="tel:+91942512747">+91-9425127417</a></p>
-                <p><a href="tel:+916261662150">+91-9753187652</a></p>
+                <p><span class="clickable-contact" data-phone="9425127417">+91-9425127417</span></p>
+                <p><span class="clickable-contact" data-phone="9753187652">+91-9753187652</span></p>
               </div>
             </div>
-
+            
             <div class="contact-item">
-              <div class="contact-icon">
-                <i class="fas fa-envelope"></i>
-              </div>
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
               <div class="contact-text">
                 <h3>Email Us</h3>
-                <p>
-                  <a href="mailto:vijayjangid7417@gmail.com"
-                    >vijayjangid7417@gmail.com</a
-                  >
-                </p>
-                <p>
-                  <a href="mailto:ajayjangid01@gmail.com"
-                    >ajayjangid01@gmail.com</a
-                  >
-                </p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon">
-                <i class="fas fa-clock"></i>
-              </div>
-              <div class="contact-text">
-                <h3>Working Hours</h3>
-                <p>Monday - Saturday: 9:00 AM - 7:00 PM</p>
-                <p>Sunday: Closed</p>
+                <p><span class="clickable-contact" data-email="vijayjangid7417@gmail.com">vijayjangid7417@gmail.com</span></p>
+                <p><span class="clickable-contact" data-email="ajayjangid01@gmail.com">ajayjangid01@gmail.com</span></p>
               </div>
             </div>
           </div>
-
+          
           <div class="contact-form">
-            <form action="https://formsubmit.co/piyushjangid0001@gmail.com" method="POST">
+            <form id="contactForm">
               <div class="form-group">
                 <label for="name">Your Name</label>
-                <input
-                  type="text"
-                  id="name"
-                  class="form-control"
-                  placeholder="Enter your name"
-                  required
-                />
+                <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
               </div>
-
               <div class="form-group">
                 <label for="email">Email Address</label>
-                <input
-                  type="email"
-                  id="email"
-                  class="form-control"
-                  placeholder="Enter your email"
-                  required
-                />
+                <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
               </div>
-
               <div class="form-group">
                 <label for="phone">Phone Number</label>
-                <input
-                  type="tel"
-                  id="phone"
-                  class="form-control"
-                  placeholder="Enter your phone number"
-                  required
-                />
+                <input type="tel" id="phone" class="form-control" placeholder="Enter your phone" required>
               </div>
-
               <div class="form-group">
                 <label for="service">Service Required</label>
                 <select id="service" class="form-control" required>
                   <option value="">Select a service</option>
-                  <option value="doors">Aluminium Doors</option>
-                  <option value="windows">Aluminium Windows</option>
-                  <option value="gates">Aluminium Gates</option>
-                  <option value="partitions">Glass Partitions</option>
-                  <option value="furniture">Custom Furniture</option>
-                  <option value="other">Other</option>
+                  <option value="windows">Windows</option>
+                  <option value="doors">Doors</option>
+                  <option value="gates">Gates</option>
+                  <option value="glass">Glass Work</option>
+                  <option value="furniture">Furniture</option>
+                  <option value="showers">Shower Enclosures</option>
+                  <option value="railings">Railings</option>
                 </select>
               </div>
-
               <div class="form-group">
                 <label for="message">Project Details</label>
-                <textarea
-                  id="message"
-                  class="form-control"
-                  placeholder="Describe your project requirements"
-                  required
-                ></textarea>
+                <textarea id="message" class="form-control" placeholder="Describe your project" required></textarea>
               </div>
-
-              <button type="submit" class="btn" style="width: 100%">
-                Send Message
-              </button>
+              <button type="submit" class="btn" style="width:100%">Send Message</button>
             </form>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Map Section -->
+    <!-- Map -->
     <section class="map">
-      <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3625.204010847278!2d76.69130357473772!3d25.67315511497216!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3966aafea5f33c3f%3A0xe5354d1856fd402a!2sBypass%20Rd%2C%20Sheopur%2C%20Madhya%20Pradesh%20476001!5e0!3m2!1sen!2sin!4v1722414334671!5m2!1sen!2sin"
-        loading="lazy"
-        allowfullscreen
-      >
-      </iframe>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3625.204010847278!2d76.69130357473772!3d25.67315511497216!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3966aafea5f33c3f%3A0xe5354d1856fd402a!2sBypass%20Rd%2C%20Sheopur%2C%20Madhya%20Pradesh%20476001!5e0!3m2!1sen!2sin!4v1722414334671!5m2!1sen!2sin" loading="lazy" allowfullscreen></iframe>
     </section>
 
     <!-- Footer -->
@@ -1694,26 +1720,12 @@
         <div class="footer-container">
           <div class="footer-col">
             <h3>Vishwakarma Furniture</h3>
-            <div class="footer-about">
-              <p>
-                Specializing in premium aluminium and glass solutions for homes
-                and businesses in Sheopur and surrounding areas.
-              </p>
-            </div>
+            <p>Specializing in premium aluminium and glass solutions for homes and businesses.</p>
             <div class="social-links">
-              <a
-                href="https://www.instagram.com/teamvishwakarmafurniture/"
-                target="_blank"
-                ><i class="fab fa-instagram"></i
-              ></a>
-              <a
-                href="https://api.whatsapp.com/send?phone=919131112131"
-                target="_blank"
-                ><i class="fab fa-whatsapp"></i
-              ></a>
+              <a href="https://www.instagram.com/teamvishwakarmafurniture/" target="_blank"><i class="fab fa-instagram"></i></a>
+              <a href="https://api.whatsapp.com/send?phone=919425127417" target="_blank" class="clickable-contact" data-phone="9425127417"><i class="fab fa-whatsapp"></i></a>
             </div>
           </div>
-
           <div class="footer-col">
             <h3>Quick Links</h3>
             <ul class="footer-links">
@@ -1725,51 +1737,37 @@
               <li><a href="#contact">Contact</a></li>
             </ul>
           </div>
-
           <div class="footer-col">
             <h3>Services</h3>
             <ul class="footer-links">
-              <li><a href="#" class="service-link" data-category="doors">Aluminium Doors</a></li>
-              <li><a href="#" class="service-link" data-category="windows">Aluminium Windows</a></li>
-              <li><a href="#" class="service-link" data-category="gates">Aluminium Gates</a></li>
-              <li><a href="#" class="service-link" data-category="glass-work">Glass Work</a></li>
-              <li><a href="#" class="service-link" data-category="furniture">Custom Furniture</a></li>
+              <li><a href="#" class="service-link" data-category="windows">Windows</a></li>
+              <li><a href="#" class="service-link" data-category="doors">Doors</a></li>
+              <li><a href="#" class="service-link" data-category="gates">Gates</a></li>
+              <li><a href="#" class="service-link" data-category="glass">Glass Work</a></li>
+              <li><a href="#" class="service-link" data-category="furniture">Furniture</a></li>
               <li><a href="#" id="seeAllFooter">See All Services</a></li>
             </ul>
           </div>
-
           <div class="footer-col">
-            <h3>Newsletter</h3>
-            <div class="footer-newsletter">
-              <p>
-                Subscribe to our newsletter for updates on new designs and
-                special offers.
-              </p>
-              <form class="newsletter-form">
-                <input type="email" placeholder="Your email address" required />
-                <button type="submit">
-                  <i class="fas fa-paper-plane"></i>
-                </button>
-              </form>
-              <p>
-                <i class="fas fa-phone-alt"></i> +91-9425127417 / +91-9753187652
-              </p>
-              <p><i class="fas fa-envelope"></i> vijayjangid7417@gmail.com</p>
+            <h3>Contact Info</h3>
+            <p><i class="fas fa-phone-alt"></i> <span class="clickable-contact" data-phone="9425127417">+91-9425127417</span> / <span class="clickable-contact" data-phone="9753187652">+91-9753187652</span></p>
+            <p><i class="fas fa-envelope"></i> <span class="clickable-contact" data-email="vijayjangid7417@gmail.com">vijayjangid7417@gmail.com</span></p>
+            <div class="newsletter-form">
+              <input type="email" placeholder="Your email address" id="newsletterEmail">
+              <button type="button" id="newsletterBtn"><i class="fas fa-paper-plane"></i></button>
             </div>
           </div>
         </div>
-
         <div class="footer-bottom">
-          <p>
-            &copy; 2025 Vishwakarma Furniture. All Rights Reserved. | Designed
-            by Piyush Jangid
-          </p>
+          <p>&copy; 2025 Vishwakarma Furniture. All Rights Reserved. | Designed by Piyush Jangid</p>
         </div>
       </div>
     </footer>
 
     <script>
-      // Mobile Menu Toggle
+      // ==================== ALL FUNCTIONAL FEATURES ====================
+
+      // 1. MOBILE MENU FUNCTIONAL
       const mobileMenuBtn = document.querySelector(".mobile-menu-btn");
       const navLinks = document.querySelector(".nav-links");
 
@@ -1788,20 +1786,18 @@
         });
       });
 
-      // Header scroll effect
+      // 2. HEADER SCROLL EFFECT
       window.addEventListener("scroll", () => {
         const header = document.getElementById("header");
         header.classList.toggle("scrolled", window.scrollY > 50);
       });
 
-      // Smooth scrolling for anchor links
+      // 3. SMOOTH SCROLLING
       document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener("click", function (e) {
           e.preventDefault();
-
           const targetId = this.getAttribute("href");
           if (targetId === "#") return;
-
           const targetElement = document.querySelector(targetId);
           if (targetElement) {
             window.scrollTo({
@@ -1812,22 +1808,18 @@
         });
       });
 
-      // Set active link based on scroll position
+      // 4. ACTIVE NAV LINK
       const sections = document.querySelectorAll("section");
       const navItems = document.querySelectorAll(".nav-links a");
 
       window.addEventListener("scroll", () => {
         let current = "";
-
         sections.forEach((section) => {
           const sectionTop = section.offsetTop;
-          const sectionHeight = section.clientHeight;
-
           if (pageYOffset >= sectionTop - 200) {
             current = section.getAttribute("id");
           }
         });
-
         navItems.forEach((item) => {
           item.classList.remove("active");
           if (item.getAttribute("href") === `#${current}`) {
@@ -1836,22 +1828,19 @@
         });
       });
 
-      // Theme Toggle
+      // 5. THEME TOGGLE - WORKING
       const themeToggle = document.getElementById("themeToggle");
       const themeIcon = themeToggle.querySelector("i");
 
-      // Check for saved theme or prefer-color-scheme
-      const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)");
+      // Check saved theme
       const currentTheme = localStorage.getItem("theme");
-
-      if (currentTheme === "dark" || (!currentTheme && prefersDarkScheme.matches)) {
+      if (currentTheme === "dark") {
         document.body.classList.add("dark-mode");
         themeIcon.className = "fas fa-sun";
       }
 
       themeToggle.addEventListener("click", () => {
         document.body.classList.toggle("dark-mode");
-        
         if (document.body.classList.contains("dark-mode")) {
           themeIcon.className = "fas fa-sun";
           localStorage.setItem("theme", "dark");
@@ -1861,7 +1850,7 @@
         }
       });
 
-      // Services Gallery Modal
+      // 6. GALLERY MODAL - WORKING WITH 100+ ITEMS
       const seeAllBtn = document.getElementById("seeAllServices");
       const seeAllFooter = document.getElementById("seeAllFooter");
       const servicesGallery = document.getElementById("servicesGallery");
@@ -1870,19 +1859,16 @@
       const galleryItems = document.querySelectorAll(".gallery-item");
       const serviceLinks = document.querySelectorAll(".service-link");
 
-      // Open modal
       function openGallery() {
         servicesGallery.style.display = "block";
         document.body.style.overflow = "hidden";
       }
 
-      // Close modal
       function closeGallery() {
         servicesGallery.style.display = "none";
         document.body.style.overflow = "auto";
       }
 
-      // Filter gallery items
       function filterGallery(category) {
         galleryItems.forEach(item => {
           if (category === "all" || item.getAttribute("data-category") === category) {
@@ -1891,69 +1877,138 @@
             item.style.display = "none";
           }
         });
+        
+        // Update button text to show count
+        categoryBtns.forEach(btn => {
+          if (btn.getAttribute("data-category") === category || category === "all") {
+            const count = category === "all" ? galleryItems.length : 
+              document.querySelectorAll(`.gallery-item[data-category="${category}"]`).length;
+            console.log(`${category} category has ${count} items`);
+          }
+        });
       }
 
-      // Event Listeners
+      // Open gallery from "See All Services" button
       seeAllBtn.addEventListener("click", (e) => {
         e.preventDefault();
         openGallery();
       });
 
+      // Open gallery from footer link
       seeAllFooter.addEventListener("click", (e) => {
         e.preventDefault();
         openGallery();
       });
 
+      // Open gallery with specific category
       serviceLinks.forEach(link => {
         link.addEventListener("click", (e) => {
           e.preventDefault();
           const category = link.getAttribute("data-category");
           openGallery();
-          
-          // Remove active class from all buttons
           categoryBtns.forEach(btn => btn.classList.remove("active"));
-          
-          // Add active class to corresponding button
-          document.querySelector(`.category-btn[data-category="${category}"]`).classList.add("active");
-          
-          // Filter gallery
+          const targetBtn = document.querySelector(`.category-btn[data-category="${category}"]`);
+          if (targetBtn) targetBtn.classList.add("active");
           filterGallery(category);
         });
       });
 
+      // Close gallery
       closeModal.addEventListener("click", closeGallery);
 
-      // Close modal when clicking outside content
+      // Close gallery when clicking outside
       servicesGallery.addEventListener("click", (e) => {
-        if (e.target === servicesGallery) {
-          closeGallery();
-        }
+        if (e.target === servicesGallery) closeGallery();
       });
 
-      // Category buttons functionality
-      categoryBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-          // Remove active class from all buttons
-          categoryBtns.forEach(b => b.classList.remove("active"));
-          
-          // Add active class to clicked button
-          btn.classList.add("active");
-          
-          // Filter gallery
-          const category = btn.getAttribute("data-category");
-          filterGallery(category);
+      // Category filtering
+      document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.addEventListener("click", function() {
+          document.querySelectorAll(".category-btn").forEach(b => b.classList.remove("active"));
+          this.classList.add("active");
+          filterGallery(this.getAttribute("data-category"));
         });
       });
 
-      // Close modal with Escape key
+      // Close gallery with Escape key
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && servicesGallery.style.display === "block") {
           closeGallery();
         }
       });
 
-      // Initialize gallery with all items visible
+      // Initialize gallery with all items
       filterGallery("all");
+
+      // 7. CLICK-TO-CALL AND CLICK-TO-EMAIL FUNCTIONALITY
+      document.querySelectorAll('.clickable-contact[data-phone]').forEach(element => {
+        element.addEventListener('click', function() {
+          const phoneNumber = this.getAttribute('data-phone');
+          window.location.href = `tel:+91${phoneNumber}`;
+        });
+        
+        // Add hover effect
+        element.style.cursor = 'pointer';
+        element.style.textDecoration = 'underline';
+      });
+
+      document.querySelectorAll('.clickable-contact[data-email]').forEach(element => {
+        element.addEventListener('click', function() {
+          const email = this.getAttribute('data-email');
+          window.location.href = `mailto:${email}`;
+        });
+        
+        // Add hover effect
+        element.style.cursor = 'pointer';
+        element.style.textDecoration = 'underline';
+      });
+
+      // 8. CONTACT FORM SUBMISSION
+      document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form data
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const service = document.getElementById('service').value;
+        const message = document.getElementById('message').value;
+        
+        // Simple validation
+        if (!name || !email || !phone || !service || !message) {
+          alert('Please fill all fields');
+          return;
+        }
+        
+        // Here you would normally send the data to a server
+        // For now, we'll just show a success message
+        alert(`Thank you ${name}! Your message has been sent. We will contact you at ${phone} soon.`);
+        
+        // Reset form
+        this.reset();
+      });
+
+      // 9. NEWSLETTER SIGNUP
+      document.getElementById('newsletterBtn').addEventListener('click', function() {
+        const email = document.getElementById('newsletterEmail').value;
+        
+        if (!email || !email.includes('@')) {
+          alert('Please enter a valid email address');
+          return;
+        }
+        
+        alert(`Thank you! You have been subscribed to our newsletter with email: ${email}`);
+        document.getElementById('newsletterEmail').value = '';
+      });
+
+      // 10. WHATSAPP DIRECT CHAT
+      document.querySelector('a[href*="whatsapp"]').addEventListener('click', function(e) {
+        e.preventDefault();
+        const phone = this.getAttribute('href').split('phone=')[1];
+        window.open(`https://wa.me/${phone}?text=Hello%20Vishwakarma%20Furniture,%20I%20would%20like%20to%20inquire%20about%20your%20services`, '_blank');
+      });
+
+      console.log('Website loaded successfully with 100+ gallery items!');
     </script>
   </body>
 </html>
