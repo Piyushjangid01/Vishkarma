@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vk
+  namespace: vk
+  labels:
+    app: vk 
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: vk 
+  template:
+    metadata:
+      labels:
+        app: vk
+    spec:
+      containers:
+        - name: vk
+          image: piyushj01/vishkarma
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
