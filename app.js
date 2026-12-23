@@ -1,11 +1,6 @@
 /* ==========================================================================
-   Vishwakarma Furniture — Flagship Showroom Interactions (Zero Libraries)
-   1. Full-bleed Hero crossfade slider + auto-advance
-   2. Solid header on scroll + fullscreen menu overlay
-   3. Hover/click Systems Index preview switcher
-   4. Clear ↔ Privacy Frosted glass simulator
-   5. Fullscreen museum lightbox (Arrow / Escape keys)
-   6. Scroll reveal + Lazy-load Google Map
+   Vishwakarma Furniture — Showroom Interactions (Zero Libraries)
+   Hero Slider · Discover By Space Tabs · Glass Compare · Gallery · FAQ · Map
    ========================================================================== */
 
 (() => {
@@ -13,173 +8,141 @@
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- 1. Header Scroll State & Fullscreen Menu ---------- */
-  const header = document.getElementById('siteHeader');
-  const menuToggle = document.getElementById('menuToggle');
-  const navOverlay = document.getElementById('navOverlay');
-
-  const updateHeader = () => {
-    header?.classList.toggle('is-solid', window.scrollY > 56 || navOverlay?.classList.contains('is-open'));
-    const bar = document.getElementById('readBar');
-    if (bar) {
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      bar.style.transform = `scaleX(${Math.min(1, window.scrollY / max)})`;
-    }
-  };
-  window.addEventListener('scroll', updateHeader, { passive: true });
-  updateHeader();
-
+  /* ---------- 1. Mobile Menu ---------- */
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
   const setMenu = (open) => {
-    if (!menuToggle || !navOverlay) return;
-    menuToggle.classList.toggle('is-open', open);
-    navOverlay.classList.toggle('is-open', open);
-    menuToggle.setAttribute('aria-expanded', String(open));
-    navOverlay.setAttribute('aria-hidden', String(!open));
-    document.body.style.overflow = open ? 'hidden' : '';
-    updateHeader();
+    if (!menuBtn || !mobileMenu) return;
+    mobileMenu.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    mobileMenu.setAttribute('aria-hidden', String(!open));
   };
+  menuBtn?.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('is-open')));
+  mobileMenu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
-  menuToggle?.addEventListener('click', () => setMenu(!navOverlay.classList.contains('is-open')));
-  navOverlay?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-
-  /* ---------- 2. Full-Bleed Hero Slider ---------- */
+  /* ---------- 2. Hero Banner Slider ---------- */
   const slides = Array.from(document.querySelectorAll('.hero-slide'));
-  const tabs = Array.from(document.querySelectorAll('.hero-tab'));
-  let slideIdx = 0;
+  const dots = Array.from(document.querySelectorAll('.h-dot'));
+  let sIdx = 0;
   let timer = null;
 
-  const showSlide = (i) => {
-    slideIdx = (i + slides.length) % slides.length;
-    slides.forEach((s, idx) => s.classList.toggle('is-active', idx === slideIdx));
-    tabs.forEach((t, idx) => t.classList.toggle('is-active', idx === slideIdx));
+  const goSlide = (i) => {
+    sIdx = (i + slides.length) % slides.length;
+    slides.forEach((s, idx) => s.classList.toggle('is-active', idx === sIdx));
+    dots.forEach((d, idx) => d.classList.toggle('is-active', idx === sIdx));
   };
 
-  const startAuto = () => {
+  const resetAuto = () => {
     if (reduced || slides.length < 2) return;
     clearInterval(timer);
-    timer = setInterval(() => showSlide(slideIdx + 1), 6200);
+    timer = setInterval(() => goSlide(sIdx + 1), 5800);
   };
 
-  tabs.forEach((tab) => {
+  dots.forEach((d) => {
+    d.addEventListener('click', () => {
+      goSlide(Number(d.getAttribute('data-slide')));
+      resetAuto();
+    });
+  });
+  resetAuto();
+
+  /* ---------- 3. Discover By Space Tabs ---------- */
+  const spaceTabs = Array.from(document.querySelectorAll('.space-tab'));
+  const spaceImg = document.getElementById('spaceImg');
+  const spaceBadge = document.getElementById('spaceBadge');
+  const spaceTitle = document.getElementById('spaceTitle');
+  const spaceText = document.getElementById('spaceText');
+  const spaceList = document.getElementById('spaceList');
+  const spaceWa = document.getElementById('spaceWa');
+
+  spaceTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      showSlide(Number(tab.getAttribute('data-slide')));
-      startAuto();
-    });
-  });
-  startAuto();
-
-  /* ---------- 3. Interactive Systems Index Switcher ---------- */
-  const sysItems = Array.from(document.querySelectorAll('.sys-item'));
-  const sysImg = document.getElementById('sysImg');
-  const sysCaption = document.getElementById('sysCaption');
-  const sysDesc = document.getElementById('sysDesc');
-  const sysWa = document.getElementById('sysWa');
-
-  const activateSystem = (btn) => {
-    sysItems.forEach((b) => {
-      const active = b === btn;
-      b.classList.toggle('is-active', active);
-      b.setAttribute('aria-selected', String(active));
-    });
-    const nextSrc = btn.getAttribute('data-img');
-    if (sysImg && nextSrc && sysImg.getAttribute('src') !== nextSrc) {
-      sysImg.classList.add('is-swap');
-      setTimeout(() => {
-        sysImg.setAttribute('src', nextSrc);
-        sysImg.setAttribute('alt', btn.getAttribute('data-wa') || '');
-        sysImg.classList.remove('is-swap');
-      }, 140);
-    }
-    if (sysCaption) sysCaption.textContent = btn.getAttribute('data-caption') || '';
-    if (sysDesc) sysDesc.textContent = btn.getAttribute('data-desc') || '';
-    if (sysWa) {
-      const name = btn.getAttribute('data-wa') || 'your systems';
-      sysWa.href = `https://wa.me/919425127417?text=${encodeURIComponent(`Hello Vishwakarma Furniture, I would like details about ${name}.`)}`;
-    }
-  };
-
-  sysItems.forEach((btn) => {
-    btn.addEventListener('click', () => activateSystem(btn));
-    btn.addEventListener('pointerenter', () => {
-      if (window.matchMedia('(hover: hover)').matches) activateSystem(btn);
-    });
-  });
-
-  /* ---------- 4. Clear ↔ Privacy Frosted Glass Simulator ---------- */
-  const compareRange = document.getElementById('compareRange');
-  const compareClear = document.getElementById('compareClear');
-  const compareDivider = document.getElementById('compareDivider');
-
-  const setCompare = (val) => {
-    const pct = Math.max(4, Math.min(96, Number(val)));
-    if (compareClear) compareClear.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-    if (compareDivider) compareDivider.style.left = `${pct}%`;
-  };
-
-  if (compareRange) {
-    setCompare(compareRange.value);
-    compareRange.addEventListener('input', (e) => {
-      setCompare(e.target.value);
-      document.querySelectorAll('.cmp-preset').forEach((b) => b.classList.remove('is-active'));
-    });
-    document.querySelectorAll('.cmp-preset').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.cmp-preset').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        const v = Number(btn.getAttribute('data-val'));
-        compareRange.value = v;
-        setCompare(v);
-      });
-    });
-  }
-
-  /* Horizontal gallery rail arrows */
-  const printRail = document.getElementById('compactGrid');
-  document.getElementById('galPrev')?.addEventListener('click', () => {
-    printRail?.scrollBy({ left: -340, behavior: 'smooth' });
-  });
-  document.getElementById('galNext')?.addEventListener('click', () => {
-    printRail?.scrollBy({ left: 340, behavior: 'smooth' });
-  });
-
-  /* ---------- 5. Compact Gallery Filter & Museum Lightbox ---------- */
-  const galTabs = Array.from(document.querySelectorAll('.gal-tab'));
-  const shots = Array.from(document.querySelectorAll('.lb-shot'));
-  const lightbox = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lbImg');
-  const lbTitle = document.getElementById('lbTitle');
-  const lbSub = document.getElementById('lbSub');
-  let visibleShots = shots;
-  let lbIdx = -1;
-
-  galTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const cat = tab.getAttribute('data-filter');
-      galTabs.forEach((t) => {
+      spaceTabs.forEach((t) => {
         const active = t === tab;
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', String(active));
       });
-      shots.forEach((card) => {
-        const show = cat === 'all' || card.getAttribute('data-cat') === cat;
-        card.classList.toggle('is-hidden', !show);
-      });
+      if (spaceImg) {
+        spaceImg.src = tab.getAttribute('data-img');
+        spaceImg.alt = tab.getAttribute('data-title');
+      }
+      if (spaceBadge) {
+        const b = tab.getAttribute('data-badge') || '';
+        spaceBadge.textContent = b;
+        spaceBadge.classList.toggle('img-pill--dark', b.toLowerCase().includes('real'));
+      }
+      if (spaceTitle) spaceTitle.textContent = tab.getAttribute('data-title') || '';
+      if (spaceText) spaceText.textContent = tab.getAttribute('data-text') || '';
+      if (spaceList) {
+        const items = (tab.getAttribute('data-bullets') || '').split('|').filter(Boolean);
+        spaceList.innerHTML = items.map((line) => `<li>${line}</li>`).join('');
+      }
+      if (spaceWa) {
+        const topic = tab.getAttribute('data-wa') || 'aluminium and glass work';
+        spaceWa.href = `https://wa.me/919425127417?text=${encodeURIComponent(`Hello Vishwakarma Furniture, I would like a quote for ${topic}.`)}`;
+      }
     });
   });
 
-  const openLb = (fig) => {
-    visibleShots = shots.filter((c) => !c.classList.contains('is-hidden'));
-    lbIdx = visibleShots.indexOf(fig);
-    if (lbIdx === -1 || !lightbox) return;
-    const img = fig.querySelector('img');
+  /* ---------- 4. Glass Compare Slider ---------- */
+  const cmpRange = document.getElementById('cmpRange');
+  const cmpClear = document.getElementById('cmpClear');
+  const cmpLine = document.getElementById('cmpLine');
+  const cmpBtns = document.querySelectorAll('.cmp-btn');
+
+  const setCmp = (val) => {
+    const p = Math.max(5, Math.min(95, Number(val)));
+    if (cmpClear) cmpClear.style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+    if (cmpLine) cmpLine.style.left = `${p}%`;
+  };
+
+  if (cmpRange) {
+    setCmp(cmpRange.value);
+    cmpRange.addEventListener('input', (e) => {
+      setCmp(e.target.value);
+      cmpBtns.forEach((b) => b.classList.remove('is-active'));
+    });
+    cmpBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        cmpBtns.forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const v = Number(btn.getAttribute('data-val'));
+        cmpRange.value = v;
+        setCmp(v);
+      });
+    });
+  }
+
+  /* ---------- 5. Compact Gallery Filter & Lightbox ---------- */
+  const galPills = document.querySelectorAll('.gal-pill');
+  const cards = Array.from(document.querySelectorAll('.g-card'));
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbSub = document.getElementById('lbSub');
+  const lbWa = document.getElementById('lbWa');
+  let vis = cards;
+  let lIdx = -1;
+
+  galPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const cat = pill.getAttribute('data-filter');
+      galPills.forEach((p) => p.classList.toggle('is-active', p === pill));
+      cards.forEach((c) => c.classList.toggle('is-hidden', cat !== 'all' && c.getAttribute('data-cat') !== cat));
+    });
+  });
+
+  const openLb = (card) => {
+    vis = cards.filter((c) => !c.classList.contains('is-hidden'));
+    lIdx = vis.indexOf(card);
+    if (lIdx === -1 || !lightbox) return;
+    const img = card.querySelector('img');
     lbImg.src = img.currentSrc || img.src;
     lbImg.alt = img.alt;
-    lbTitle.textContent = fig.getAttribute('data-title') || '';
-    lbSub.textContent = fig.getAttribute('data-sub') || '';
-    const lbWa = document.getElementById('lbWa');
-    if (lbWa) {
-      lbWa.href = `https://wa.me/919425127417?text=${encodeURIComponent(`Hello Vishwakarma Furniture, I would like details about ${lbTitle.textContent}.`)}`;
-    }
+    const t = card.getAttribute('data-title') || '';
+    lbTitle.textContent = t;
+    lbSub.textContent = card.getAttribute('data-sub') || '';
+    if (lbWa) lbWa.href = `https://wa.me/919425127417?text=${encodeURIComponent(`Hello Vishwakarma Furniture, I would like details about ${t}.`)}`;
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -192,36 +155,32 @@
     document.body.style.overflow = '';
   };
 
-  shots.forEach((fig) => {
-    fig.addEventListener('click', () => openLb(fig));
-    fig.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(fig); }
+  cards.forEach((c) => {
+    c.addEventListener('click', () => openLb(c));
+    c.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(c); }
     });
   });
 
   document.getElementById('lbClose')?.addEventListener('click', closeLb);
-  document.getElementById('lbPrev')?.addEventListener('click', () => {
-    if (visibleShots.length) openLb(visibleShots[(lbIdx - 1 + visibleShots.length) % visibleShots.length]);
-  });
-  document.getElementById('lbNext')?.addEventListener('click', () => {
-    if (visibleShots.length) openLb(visibleShots[(lbIdx + 1) % visibleShots.length]);
-  });
+  document.getElementById('lbPrev')?.addEventListener('click', () => vis.length && openLb(vis[(lIdx - 1 + vis.length) % vis.length]));
+  document.getElementById('lbNext')?.addEventListener('click', () => vis.length && openLb(vis[(lIdx + 1) % vis.length]));
   lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) closeLb(); });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (lightbox?.classList.contains('is-open')) closeLb();
       else setMenu(false);
-    } else if (lightbox?.classList.contains('is-open') && visibleShots.length) {
-      if (e.key === 'ArrowRight') openLb(visibleShots[(lbIdx + 1) % visibleShots.length]);
-      if (e.key === 'ArrowLeft') openLb(visibleShots[(lbIdx - 1 + visibleShots.length) % visibleShots.length]);
+    } else if (lightbox?.classList.contains('is-open') && vis.length) {
+      if (e.key === 'ArrowRight') openLb(vis[(lIdx + 1) % vis.length]);
+      if (e.key === 'ArrowLeft') openLb(vis[(lIdx - 1 + vis.length) % vis.length]);
     }
   });
 
-  /* ---------- 6. Subtle Scroll Reveal ---------- */
-  const revealEls = document.querySelectorAll('.reveal');
+  /* ---------- 6. Scroll Reveal ---------- */
+  const revEls = document.querySelectorAll('.reveal');
   if (reduced || !('IntersectionObserver' in window)) {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
+    revEls.forEach((el) => el.classList.add('is-visible'));
   } else {
     const revObs = new IntersectionObserver((entries, o) => {
       entries.forEach((e) => {
@@ -230,14 +189,14 @@
         o.unobserve(e.target);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-    revealEls.forEach((el) => revObs.observe(el));
+    revEls.forEach((el) => revObs.observe(el));
   }
 
-  /* ---------- 7. Lazy-Load Google Map ---------- */
+  /* ---------- 7. Lazy Google Map ---------- */
   const lazyMap = document.getElementById('lazyMap');
-  const mapWrap = document.getElementById('mapWrap');
+  const mapBox = document.getElementById('mapBox');
   const mapWait = document.getElementById('mapWait');
-  if (lazyMap && mapWrap) {
+  if (lazyMap && mapBox) {
     const loadMap = () => {
       if (lazyMap.getAttribute('src')) return;
       lazyMap.addEventListener('load', () => { if (mapWait) mapWait.style.display = 'none'; });
@@ -246,7 +205,7 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((entries, o) => {
         if (entries.some((e) => e.isIntersecting)) { loadMap(); o.disconnect(); }
-      }, { rootMargin: '260px 0px' }).observe(mapWrap);
+      }, { rootMargin: '260px 0px' }).observe(mapBox);
     } else loadMap();
   }
 })();
