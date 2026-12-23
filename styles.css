@@ -246,11 +246,12 @@ button { background: none; border: none; cursor: pointer; }
 .mobile-inner > a { padding-block: 0.75rem; border-bottom: 1px solid var(--border); font-weight: 600; color: var(--navy); }
 .mobile-ctas { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
 
-/* ---------- 1. Hero Showroom Slider (FIXED: img position:absolute!) ---------- */
+/* ---------- 1. Hero Showroom Slider (Full Grand Height + Quote Card) ---------- */
 .hero {
   position: relative;
-  height: min(80svh, 660px);
-  min-height: 540px;
+  height: calc(100svh - 112px);
+  min-height: 580px;
+  max-height: 780px;
   overflow: hidden;
   background: var(--navy);
 }
@@ -269,7 +270,6 @@ button { background: none; border: none; cursor: pointer; }
 
 .hero-slide.is-active { opacity: 1; pointer-events: all; z-index: 2; }
 
-/* CRITICAL FIX: absolute positioning so image fills behind text cleanly! */
 .hero-slide img {
   position: absolute;
   inset: 0;
@@ -287,8 +287,8 @@ button { background: none; border: none; cursor: pointer; }
   background: linear-gradient(
     95deg,
     rgba(10, 24, 48, 0.9) 0%,
-    rgba(10, 24, 48, 0.68) 46%,
-    rgba(10, 24, 48, 0.14) 100%
+    rgba(10, 24, 48, 0.72) 48%,
+    rgba(10, 24, 48, 0.34) 100%
   );
 }
 
@@ -296,16 +296,16 @@ button { background: none; border: none; cursor: pointer; }
   position: relative;
   z-index: 3;
   color: var(--white);
-  padding-bottom: 3.5rem;
+  padding-bottom: 3.75rem;
 }
 
-.hero-body > * {
-  max-width: 650px;
+.hero-copy {
+  max-width: 600px;
 }
 
 .hero-tag {
   display: inline-block;
-  padding: 0.38rem 0.9rem;
+  padding: 0.4rem 0.95rem;
   border-radius: 4px;
   background: rgba(200, 146, 58, 0.22);
   border: 1px solid rgba(226, 180, 98, 0.65);
@@ -314,11 +314,11 @@ button { background: none; border: none; cursor: pointer; }
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.25rem;
 }
 
 .hero-body h1 {
-  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-size: clamp(2.35rem, 4.4vw, 3.8rem);
   font-weight: 800;
   line-height: 1.07;
   letter-spacing: -0.032em;
@@ -326,14 +326,87 @@ button { background: none; border: none; cursor: pointer; }
   text-shadow: 0 2px 18px rgba(10, 24, 48, 0.35);
 }
 
+.hero-body h1 span {
+  color: var(--gold-light);
+}
+
 .hero-body p {
-  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+  font-size: clamp(0.98rem, 1.2vw, 1.08rem);
   color: rgba(255, 255, 255, 0.9);
-  max-width: 50ch;
+  max-width: 48ch;
   margin-bottom: 2rem;
 }
 
 .hero-btns { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+/* Right-side Elevated Quick Site Visit Card */
+.hero-float-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 3.25rem;
+  pointer-events: none;
+}
+
+.hero-quote-card {
+  pointer-events: all;
+  width: 350px;
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1.65rem 1.7rem 1.75rem;
+  box-shadow: 0 26px 64px rgba(8, 20, 40, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.hq-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+.hero-quote-card h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hero-quote-card p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+.hero-quote-card input,
+.hero-quote-card select {
+  width: 100%;
+  padding: 0.74rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid #cfd8e3;
+  background: var(--ice);
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+.hero-quote-card input:focus,
+.hero-quote-card select:focus {
+  outline: none;
+  border-color: var(--navy);
+  background: var(--white);
+}
+
+.hero-quote-card .btn {
+  margin-top: 0.25rem;
+}
 
 /* Bottom Hero Bar — Full-width seamless strip with clear space for Dock! */
 .hero-bottom-bar {
@@ -892,6 +965,8 @@ button { background: none; border: none; cursor: pointer; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
+  .hero-float-wrap { display: none; }
+  .hero { height: auto; min-height: 540px; max-height: none; }
   .products-grid, .adv-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
   .gal-grid { grid-template-columns: repeat(3, 1fr); }
   .space-panel, .glass-layout, .contact-card { grid-template-columns: 1fr; }
