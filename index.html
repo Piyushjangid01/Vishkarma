@@ -129,7 +129,38 @@
                 <button type="button" class="sun-btn is-active" data-sun="noon">Daylight</button>
                 <button type="button" class="sun-btn" data-sun="golden">Golden</button>
               </div>
+              <div class="finish-dots" role="group" aria-label="Frame finish color">
+                <button type="button" class="hero-dot is-active" data-color="#3a2c22" style="background:#3a2c22" aria-label="Bronze frame"></button>
+                <button type="button" class="hero-dot" data-color="#9ea5ae" style="background:#b8bec7" aria-label="Silver frame"></button>
+                <button type="button" class="hero-dot" data-color="#1e2127" style="background:#1e2127" aria-label="Charcoal frame"></button>
+                <button type="button" class="hero-dot" data-color="#eceae5" style="background:#f5f4f0" aria-label="White frame"></button>
+              </div>
               <button type="button" class="sash-toggle" id="sashToggle">Slide Door Open</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FULL-BLEED SUNLIT ARCHITECTURAL BANNER ================= -->
+      <section class="banner-sec" aria-label="Architectural window inspiration">
+        <div class="container">
+          <div class="arch-banner reveal">
+            <img
+              src="./assets/webp/showcase-window.webp"
+              alt="Slim-profile bronze aluminium sliding glass window overlooking a sunlit courtyard"
+              loading="lazy"
+            />
+            <div class="arch-banner-card">
+              <span class="eyebrow">Design Inspiration</span>
+              <h2>Wide views. Slim frames. Quiet comfort.</h2>
+              <p>
+                From expansive courtyard sliding windows to acoustic office glass cabins —
+                we fabricate custom aluminium &amp; glass systems tailored to your Sheopur home or workspace.
+              </p>
+              <div class="arch-banner-actions">
+                <a href="#configurator" class="btn btn-ink btn-sm">Customize Your Frame</a>
+                <a href="#work" class="btn btn-glass btn-sm">Browse Gallery</a>
+              </div>
             </div>
           </div>
         </div>
@@ -151,7 +182,7 @@
 
           <div class="config-card reveal">
             <div class="config-stage">
-              <div class="unit-3d">
+              <div class="unit-3d" id="unit3d" data-mode="window">
                 <div class="unit-outer" id="cfgOuter">
                   <div class="unit-interior">
                     <div class="unit-acp unit-acp--wood" id="cfgAcp"></div>
@@ -169,6 +200,15 @@
             </div>
 
             <div class="config-controls">
+              <div class="cfg-group">
+                <h3>Product Style</h3>
+                <div class="mode-tabs" role="tablist" aria-label="Select product type">
+                  <button type="button" class="mode-btn is-active" data-mode="window">Sliding Window</button>
+                  <button type="button" class="mode-btn" data-mode="door">Main Door</button>
+                  <button type="button" class="mode-btn" data-mode="partition">Partition</button>
+                </div>
+              </div>
+
               <div class="cfg-group">
                 <h3>1. Aluminium Frame Finish</h3>
                 <div class="swatch-row">
@@ -289,26 +329,42 @@
 
           <div class="cf-stage" id="cfStage">
             <figure class="cf-item">
+              <span class="photo-badge">Design Showcase</span>
+              <img src="./assets/webp/showcase-window.webp" alt="Minimalist bronze sliding glass courtyard window" loading="lazy" />
+              <figcaption><strong>Courtyard Sliding Window</strong><span>Slim dark bronze aluminium · Daylight glass</span></figcaption>
+            </figure>
+            <figure class="cf-item">
+              <span class="photo-badge photo-badge--real">Real Work</span>
               <img src="./assets/webp/door.webp" alt="Woodgrain Aluminium Door" loading="lazy" />
               <figcaption><strong>Woodgrain Aluminium Door</strong><span>Dark bronze frame · Matte black handle</span></figcaption>
             </figure>
             <figure class="cf-item">
+              <span class="photo-badge">Design Showcase</span>
+              <img src="./assets/webp/showcase-partition.webp" alt="Modern bronze and black glass office partition" loading="lazy" />
+              <figcaption><strong>Studio Glass Partition</strong><span>Acoustic glass · Slim architectural grid</span></figcaption>
+            </figure>
+            <figure class="cf-item">
+              <span class="photo-badge photo-badge--real">Real Work</span>
               <img src="./assets/webp/window-etched.webp" alt="Etched Sliding Window" loading="lazy" />
               <figcaption><strong>Etched Sliding Window</strong><span>White frame · Floral frosted glass</span></figcaption>
             </figure>
             <figure class="cf-item">
+              <span class="photo-badge">Design Showcase</span>
+              <img src="./assets/webp/showcase-shower.webp" alt="Frameless toughened glass shower enclosure and frosted sliding door" loading="lazy" />
+              <figcaption><strong>Shower &amp; Frosted Door</strong><span>Frameless toughened glass · Bronze hardware</span></figcaption>
+            </figure>
+            <figure class="cf-item">
+              <span class="photo-badge photo-badge--real">Real Work</span>
               <img src="./assets/webp/sliding-door.webp" alt="Frosted Sliding Door" loading="lazy" />
               <figcaption><strong>Frosted Sliding Door</strong><span>Top-track interior glass system</span></figcaption>
             </figure>
             <figure class="cf-item">
+              <span class="photo-badge photo-badge--real">Real Work</span>
               <img src="./assets/webp/facade-glass.webp" alt="Elevation Glass Facade" loading="lazy" />
               <figcaption><strong>Elevation Glass Facade</strong><span>Exterior patterned glazing</span></figcaption>
             </figure>
             <figure class="cf-item">
-              <img src="./assets/webp/glass-partition.webp" alt="Office Glass Partition" loading="lazy" />
-              <figcaption><strong>Office Glass Partition</strong><span>Black profile commercial divider</span></figcaption>
-            </figure>
-            <figure class="cf-item">
+              <span class="photo-badge photo-badge--real">Real Stock</span>
               <img src="./assets/webp/workshop.webp" alt="ACP Finish Library" loading="lazy" />
               <figcaption><strong>ACP Sheet Library</strong><span>Woodgrain · Silver · Slate · Mint</span></figcaption>
             </figure>
@@ -347,7 +403,7 @@
 
           <div class="bento">
             <article class="b-card b-card--wide reveal">
-              <div class="b-media"><img src="./assets/webp/door.webp" alt="Aluminium Doors" loading="lazy" /></div>
+              <div class="b-media"><span class="photo-badge photo-badge--real">Real Work</span><img src="./assets/webp/door.webp" alt="Aluminium Doors" loading="lazy" /></div>
               <div class="b-body">
                 <span class="b-tag">01 · Doors</span>
                 <h3>Aluminium Doors</h3>
@@ -357,52 +413,62 @@
             </article>
 
             <article class="b-card b-card--wide reveal">
-              <div class="b-media"><img src="./assets/webp/window-etched.webp" alt="Etched Sliding Windows" loading="lazy" /></div>
+              <div class="b-media"><span class="photo-badge">Design Showcase</span><img src="./assets/webp/showcase-window.webp" alt="Slim aluminium sliding courtyard window" loading="lazy" /></div>
               <div class="b-body">
                 <span class="b-tag">02 · Windows</span>
                 <h3>Sliding &amp; Etched Windows</h3>
-                <p>Smooth-track windows with custom frosted and floral etched glazing for natural light with privacy.</p>
+                <p>Smooth-track windows in slim bronze or white aluminium with clear, frosted, or custom etched glass.</p>
                 <a href="https://wa.me/919425127417?text=Hello%2C%20I%20need%20a%20quote%20for%20Sliding%20Windows." target="_blank" rel="noopener noreferrer" class="b-link">Enquire on WhatsApp →</a>
               </div>
             </article>
 
             <article class="b-card reveal">
-              <div class="b-media"><img src="./assets/webp/glass-partition.webp" alt="Office Glass Partitions" loading="lazy" /></div>
+              <div class="b-media"><span class="photo-badge">Design Showcase</span><img src="./assets/webp/showcase-partition.webp" alt="Office Glass Partitions" loading="lazy" /></div>
               <div class="b-body">
                 <span class="b-tag">03 · Commercial</span>
                 <h3>Office Glass Partitions</h3>
-                <p>Slim black-profile glass dividers for cabins, clinics, and modern workspaces.</p>
+                <p>Slim black &amp; bronze-profile glass dividers for cabins, clinics, and bright modern workspaces.</p>
                 <a href="https://wa.me/919425127417?text=Hello%2C%20I%20need%20a%20quote%20for%20Glass%20Partitions." target="_blank" rel="noopener noreferrer" class="b-link">Enquire →</a>
               </div>
             </article>
 
             <article class="b-card reveal">
-              <div class="b-media"><img src="./assets/webp/sliding-door.webp" alt="Frosted Sliding Doors" loading="lazy" /></div>
+              <div class="b-media"><span class="photo-badge">Design Showcase</span><img src="./assets/webp/showcase-shower.webp" alt="Frameless shower enclosure and frosted sliding door" loading="lazy" /></div>
               <div class="b-body">
                 <span class="b-tag">04 · Interior</span>
-                <h3>Frosted Sliding &amp; Showers</h3>
-                <p>Space-saving frosted interior sliding doors and fitted bathroom glass enclosures.</p>
-                <a href="https://wa.me/919425127417?text=Hello%2C%20I%20need%20a%20quote%20for%20Frosted%20Sliding%20Doors." target="_blank" rel="noopener noreferrer" class="b-link">Enquire →</a>
+                <h3>Shower Enclosures &amp; Sliding</h3>
+                <p>Frameless toughened shower cabins and frosted interior sliding doors with brushed bronze hardware.</p>
+                <a href="https://wa.me/919425127417?text=Hello%2C%20I%20need%20a%20quote%20for%20Shower%20Enclosures." target="_blank" rel="noopener noreferrer" class="b-link">Enquire →</a>
               </div>
             </article>
 
             <article class="b-card reveal">
-              <div class="b-media"><img src="./assets/webp/facade-glass.webp" alt="Elevation Glass" loading="lazy" /></div>
+              <div class="b-media"><span class="photo-badge photo-badge--real">Real Work</span><img src="./assets/webp/facade-glass.webp" alt="Elevation Glass" loading="lazy" /></div>
               <div class="b-body">
                 <span class="b-tag">05 · Exterior</span>
                 <h3>Elevation &amp; Facade Glass</h3>
-                <p>Large-format decorative glass panels with sandblasted motifs for home fronts.</p>
+                <p>Large-format decorative glass panels with sandblasted motifs for distinctive home fronts.</p>
                 <a href="https://wa.me/919425127417?text=Hello%2C%20I%20need%20a%20quote%20for%20Elevation%20Glass." target="_blank" rel="noopener noreferrer" class="b-link">Enquire →</a>
               </div>
             </article>
 
             <article class="b-card b-card--wide reveal">
-              <div class="b-media"><img src="./assets/webp/workshop.webp" alt="ACP & Custom Furniture" loading="lazy" /></div>
+              <div class="b-media"><span class="photo-badge photo-badge--real">Real Stock</span><img src="./assets/webp/workshop.webp" alt="ACP & Custom Furniture" loading="lazy" /></div>
               <div class="b-body">
                 <span class="b-tag">06 · Materials</span>
                 <h3>ACP Panels &amp; Custom Furniture</h3>
                 <p>Multiple finishes in woodgrain, metallic silver, slate, and accent sheets for bespoke cabinets, shelves, and display units.</p>
                 <a href="https://wa.me/919425127417?text=Hello%2C%20I%20need%20a%20quote%20for%20ACP%20and%20Furniture." target="_blank" rel="noopener noreferrer" class="b-link">Enquire on WhatsApp →</a>
+              </div>
+            </article>
+
+            <article class="b-card b-card--wide reveal">
+              <div class="b-media"><span class="photo-badge photo-badge--real">Real Work</span><img src="./assets/webp/window-etched.webp" alt="Floral etched frosted aluminium sliding window" loading="lazy" /></div>
+              <div class="b-body">
+                <span class="b-tag">07 · Custom Glass</span>
+                <h3>Designer Etched Windows</h3>
+                <p>Custom frosted and floral sandblasted motifs crafted right in Sheopur for homes wanting decorative privacy.</p>
+                <a href="https://wa.me/919425127417?text=Hello%2C%20I%20need%20a%20quote%20for%20Designer%20Etched%20Windows." target="_blank" rel="noopener noreferrer" class="b-link">Enquire on WhatsApp →</a>
               </div>
             </article>
           </div>

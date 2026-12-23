@@ -239,6 +239,16 @@
       sashBtn.textContent = isOpen ? 'Close Door' : 'Slide Door Open';
     });
 
+    // Live 3D Aluminium Frame Finish Switcher right on Hero
+    document.querySelectorAll('.hero-dot').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        document.querySelectorAll('.hero-dot').forEach((d) => d.classList.remove('is-active'));
+        dot.classList.add('is-active');
+        const hex = dot.getAttribute('data-color');
+        if (hex) frameMat.color.set(hex);
+      });
+    });
+
     let heroVisible = true;
     new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; }).observe(document.getElementById('home'));
 
@@ -268,17 +278,29 @@
   const cfgSummary = document.getElementById('cfgSummary');
   const cfgWaBtn = document.getElementById('cfgWaBtn');
 
-  const state = { frame: 'Matte Bronze', glass: 'Clear Toughened', acp: 'Woodgrain Teak' };
+  const state = { type: 'Sliding Window', frame: 'Matte Bronze', glass: 'Clear Toughened', acp: 'Woodgrain Teak' };
+  const unit3d = document.getElementById('unit3d');
 
   const syncConfigurator = () => {
     if (cfgSummary) {
-      cfgSummary.innerHTML = `Selected: <strong>${state.frame}</strong> frame · <strong>${state.glass}</strong> · <strong>${state.acp}</strong> ACP`;
+      cfgSummary.innerHTML = `Selected: <strong>${state.type}</strong> · <strong>${state.frame}</strong> · <strong>${state.glass}</strong> · <strong>${state.acp}</strong>`;
     }
     if (cfgWaBtn) {
-      const msg = `Hello Vishwakarma Furniture, I configured a design on your website:\n- Frame: ${state.frame}\n- Glass: ${state.glass}\n- ACP Panel: ${state.acp}\nPlease share an estimate.`;
+      const msg = `Hello Vishwakarma Furniture, I configured a design on your website:\n- Type: ${state.type}\n- Frame: ${state.frame}\n- Glass: ${state.glass}\n- ACP Panel: ${state.acp}\nPlease share an estimate.`;
       cfgWaBtn.href = `https://wa.me/919425127417?text=${encodeURIComponent(msg)}`;
     }
   };
+
+  document.querySelectorAll('.mode-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mode-btn').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const mode = btn.getAttribute('data-mode');
+      if (unit3d) unit3d.setAttribute('data-mode', mode);
+      state.type = btn.textContent.trim();
+      syncConfigurator();
+    });
+  });
 
   document.querySelectorAll('[data-frame]').forEach((btn) => {
     btn.addEventListener('click', () => {
