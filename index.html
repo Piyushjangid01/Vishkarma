@@ -295,71 +295,92 @@
         </div>
       </section>
 
-      <!-- ================= 3. EDITORIAL MAGAZINE LOOKBOOK (Staggered, Frameless) ================= -->
-      <section class="lookbook-sec" id="lookbook">
+      <!-- ================= 3. PROCESS STRIP (Minimal Hairline Flow) ================= -->
+      <section class="process-sec" aria-label="How we work">
+        <div class="wrap">
+          <div class="process-grid reveal">
+            <div class="proc-step">
+              <span>01</span>
+              <h3>Site Measurement</h3>
+              <p>Exact dimensions captured on site in Sheopur before cutting begins.</p>
+            </div>
+            <div class="proc-step">
+              <span>02</span>
+              <h3>Finish Selection</h3>
+              <p>Pick your aluminium profile, glass type, etching, and ACP shade.</p>
+            </div>
+            <div class="proc-step">
+              <span>03</span>
+              <h3>Workshop Fabrication</h3>
+              <p>Cleanly assembled by our team on Bypass Road with dependable hardware.</p>
+            </div>
+            <div class="proc-step">
+              <span>04</span>
+              <h3>Neat Installation</h3>
+              <p>Smooth glide check and timely handover under owner supervision.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 4. COMPACT REFINED GALLERY (No Giant Images!) ================= -->
+      <section class="gallery-sec" id="lookbook">
         <div class="wrap">
           <div class="sec-top reveal">
-            <span class="label">Editorial Lookbook</span>
-            <p>Click any photograph to open it full screen. Real Sheopur installations paired with architectural design references.</p>
-          </div>
-
-          <!-- Spread A: Feature Story -->
-          <div class="spread spread--a reveal">
-            <figure class="lb-shot" tabindex="0" role="button" data-title="Courtyard Sliding System" data-sub="Design Reference · Slim bronze profile">
-              <img src="./assets/webp/showcase-window.webp" alt="Minimalist dark bronze sliding window overlooking sunlit courtyard" loading="lazy" />
-              <figcaption>Courtyard Sliding Window <span>Design Reference</span></figcaption>
-            </figure>
-            <div class="spread-text">
-              <span class="label">20+ Years · Sheopur</span>
-              <h2>Architecture begins where the <em>frame</em> recedes.</h2>
-              <p>
-                Since more than two decades on Bypass Road, Sheopur, Vishwakarma Furniture has
-                focused on clean aluminium geometry, durable glasswork, and honest on-site
-                supervision from first measurement to final handover.
-              </p>
-              <a href="#studio" class="u-link">Meet the Workshop →</a>
+            <div>
+              <span class="label">Selected Gallery</span>
+              <h2 class="gal-title">Work &amp; <em>References.</em></h2>
+            </div>
+            <div class="gal-tabs" role="tablist" aria-label="Filter gallery">
+              <button type="button" class="gal-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button type="button" class="gal-tab" data-filter="real" role="tab" aria-selected="false">Real Work</button>
+              <button type="button" class="gal-tab" data-filter="ref" role="tab" aria-selected="false">Design Reference</button>
+              <button type="button" class="gal-tab" data-filter="stock" role="tab" aria-selected="false">Materials</button>
             </div>
           </div>
 
-          <!-- Spread B: Authentic Real Work Diptych -->
-          <div class="spread spread--b reveal">
-            <figure class="lb-shot lb-shot--tall" tabindex="0" role="button" data-title="Woodgrain Aluminium Door" data-sub="Real Work · Dark bronze frame & matte black handle">
-              <img src="./assets/webp/door.webp" alt="Installed woodgrain aluminium door with dark bronze frame" loading="lazy" />
-              <figcaption>01 / Woodgrain Aluminium Door <span>Real Work</span></figcaption>
+          <div class="compact-grid reveal" id="compactGrid">
+            <figure class="lb-shot c-tile" data-cat="real" tabindex="0" role="button" data-title="Woodgrain Aluminium Door" data-sub="Real Work · Dark bronze frame & matte black handle">
+              <div class="c-thumb"><img src="./assets/webp/door.webp" alt="Installed woodgrain aluminium door with dark bronze frame" loading="lazy" /></div>
+              <figcaption><strong>Woodgrain Aluminium Door</strong><span>Real Work</span></figcaption>
             </figure>
-            <figure class="lb-shot lb-shot--offset" tabindex="0" role="button" data-title="Etched Sliding Window" data-sub="Real Work · White frame & floral frosted glass">
-              <img src="./assets/webp/window-etched.webp" alt="White aluminium sliding window with floral etched glass" loading="lazy" />
-              <figcaption>02 / Etched Sliding Window <span>Real Work</span></figcaption>
-            </figure>
-          </div>
 
-          <!-- Spread C: Full-Width Architectural Pair -->
-          <div class="spread spread--c reveal">
-            <figure class="lb-shot" tabindex="0" role="button" data-title="Studio Glass Partition" data-sub="Design Reference · Matte black & bronze frame">
-              <img src="./assets/webp/showcase-partition.webp" alt="Modern bronze and black glass office partition" loading="lazy" />
-              <figcaption>03 / Acoustic Office Partition <span>Design Reference</span></figcaption>
+            <figure class="lb-shot c-tile" data-cat="real" tabindex="0" role="button" data-title="Etched Sliding Window" data-sub="Real Work · White frame & floral frosted glass">
+              <div class="c-thumb"><img src="./assets/webp/window-etched.webp" alt="White aluminium sliding window with floral etched glass" loading="lazy" /></div>
+              <figcaption><strong>Etched Sliding Window</strong><span>Real Work</span></figcaption>
             </figure>
-            <figure class="lb-shot" tabindex="0" role="button" data-title="Shower & Frosted Sliding Door" data-sub="Design Reference · Toughened glass & bronze fittings">
-              <img src="./assets/webp/showcase-shower.webp" alt="Frameless glass shower enclosure and frosted sliding door" loading="lazy" />
-              <figcaption>04 / Frameless Shower Enclosure <span>Design Reference</span></figcaption>
-            </figure>
-          </div>
 
-          <!-- Spread D: Clean 3-Up Real Material & Work Strip -->
-          <div class="spread spread--d reveal">
-            <figure class="lb-shot" tabindex="0" role="button" data-title="Exterior Elevation Glass" data-sub="Real Work · Patterned sandblasted facade">
-              <img src="./assets/webp/facade-glass.webp" alt="Exterior home elevation with patterned etched glass" loading="lazy" />
-              <figcaption>05 / Elevation Glass <span>Real Work</span></figcaption>
+            <figure class="lb-shot c-tile" data-cat="ref" tabindex="0" role="button" data-title="Courtyard Sliding System" data-sub="Design Reference · Slim bronze aluminium profile">
+              <div class="c-thumb"><img src="./assets/webp/showcase-window.webp" alt="Minimalist dark bronze sliding window overlooking sunlit courtyard" loading="lazy" /></div>
+              <figcaption><strong>Courtyard Sliding Window</strong><span>Design Reference</span></figcaption>
             </figure>
-            <figure class="lb-shot" tabindex="0" role="button" data-title="Frosted Sliding Door" data-sub="Real Work · Slim top-rail interior system">
-              <img src="./assets/webp/sliding-door.webp" alt="Minimal frosted glass interior sliding door" loading="lazy" />
-              <figcaption>06 / Frosted Sliding Door <span>Real Work</span></figcaption>
+
+            <figure class="lb-shot c-tile" data-cat="ref" tabindex="0" role="button" data-title="Acoustic Glass Partition" data-sub="Design Reference · Matte black & bronze frame">
+              <div class="c-thumb"><img src="./assets/webp/showcase-partition.webp" alt="Modern bronze and black glass office partition" loading="lazy" /></div>
+              <figcaption><strong>Office Glass Partition</strong><span>Design Reference</span></figcaption>
             </figure>
-            <figure class="lb-shot" tabindex="0" role="button" data-title="ACP Sheet Finish Library" data-sub="Real Stock · Woodgrain, silver, slate & mint">
-              <img src="./assets/webp/workshop.webp" alt="Stacked ACP composite sheet finishes" loading="lazy" />
-              <figcaption>07 / ACP Finish Library <span>Real Stock</span></figcaption>
+
+            <figure class="lb-shot c-tile" data-cat="ref" tabindex="0" role="button" data-title="Shower & Frosted Door" data-sub="Design Reference · Toughened glass & bronze hardware">
+              <div class="c-thumb"><img src="./assets/webp/showcase-shower.webp" alt="Frameless glass shower enclosure and frosted sliding door" loading="lazy" /></div>
+              <figcaption><strong>Shower &amp; Frosted Door</strong><span>Design Reference</span></figcaption>
+            </figure>
+
+            <figure class="lb-shot c-tile" data-cat="real" tabindex="0" role="button" data-title="Exterior Elevation Glass" data-sub="Real Work · Patterned sandblasted facade">
+              <div class="c-thumb"><img src="./assets/webp/facade-glass.webp" alt="Exterior home elevation with patterned etched glass" loading="lazy" /></div>
+              <figcaption><strong>Elevation Glass</strong><span>Real Work</span></figcaption>
+            </figure>
+
+            <figure class="lb-shot c-tile" data-cat="real" tabindex="0" role="button" data-title="Frosted Sliding Door" data-sub="Real Work · Slim top-rail interior system">
+              <div class="c-thumb"><img src="./assets/webp/sliding-door.webp" alt="Minimal frosted glass interior sliding door" loading="lazy" /></div>
+              <figcaption><strong>Frosted Sliding Door</strong><span>Real Work</span></figcaption>
+            </figure>
+
+            <figure class="lb-shot c-tile" data-cat="stock" tabindex="0" role="button" data-title="ACP Sheet Finish Library" data-sub="Real Stock · Woodgrain, silver, slate & mint">
+              <div class="c-thumb"><img src="./assets/webp/workshop.webp" alt="Stacked ACP composite sheet finishes" loading="lazy" /></div>
+              <figcaption><strong>ACP Finish Library</strong><span>Materials</span></figcaption>
             </figure>
           </div>
+          <p class="gal-note">Click any thumbnail to open full-screen view with arrow navigation.</p>
         </div>
       </section>
 

@@ -116,18 +116,35 @@
     compareRange.addEventListener('input', (e) => setCompare(e.target.value));
   }
 
-  /* ---------- 5. Museum Fullscreen Lightbox ---------- */
+  /* ---------- 5. Compact Gallery Filter & Museum Lightbox ---------- */
+  const galTabs = Array.from(document.querySelectorAll('.gal-tab'));
   const shots = Array.from(document.querySelectorAll('.lb-shot'));
   const lightbox = document.getElementById('lightbox');
   const lbImg = document.getElementById('lbImg');
   const lbTitle = document.getElementById('lbTitle');
   const lbSub = document.getElementById('lbSub');
+  let visibleShots = shots;
   let lbIdx = -1;
 
-  const openLb = (idx) => {
-    const fig = shots[idx];
-    if (!fig || !lightbox) return;
-    lbIdx = idx;
+  galTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const cat = tab.getAttribute('data-filter');
+      galTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      shots.forEach((card) => {
+        const show = cat === 'all' || card.getAttribute('data-cat') === cat;
+        card.classList.toggle('is-hidden', !show);
+      });
+    });
+  });
+
+  const openLb = (fig) => {
+    visibleShots = shots.filter((c) => !c.classList.contains('is-hidden'));
+    lbIdx = visibleShots.indexOf(fig);
+    if (lbIdx === -1 || !lightbox) return;
     const img = fig.querySelector('img');
     lbImg.src = img.currentSrc || img.src;
     lbImg.alt = img.alt;
@@ -145,25 +162,29 @@
     document.body.style.overflow = '';
   };
 
-  shots.forEach((fig, i) => {
-    fig.addEventListener('click', () => openLb(i));
+  shots.forEach((fig) => {
+    fig.addEventListener('click', () => openLb(fig));
     fig.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(i); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(fig); }
     });
   });
 
   document.getElementById('lbClose')?.addEventListener('click', closeLb);
-  document.getElementById('lbPrev')?.addEventListener('click', () => openLb((lbIdx - 1 + shots.length) % shots.length));
-  document.getElementById('lbNext')?.addEventListener('click', () => openLb((lbIdx + 1) % shots.length));
+  document.getElementById('lbPrev')?.addEventListener('click', () => {
+    if (visibleShots.length) openLb(visibleShots[(lbIdx - 1 + visibleShots.length) % visibleShots.length]);
+  });
+  document.getElementById('lbNext')?.addEventListener('click', () => {
+    if (visibleShots.length) openLb(visibleShots[(lbIdx + 1) % visibleShots.length]);
+  });
   lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) closeLb(); });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (lightbox?.classList.contains('is-open')) closeLb();
       else setMenu(false);
-    } else if (lightbox?.classList.contains('is-open')) {
-      if (e.key === 'ArrowRight') openLb((lbIdx + 1) % shots.length);
-      if (e.key === 'ArrowLeft') openLb((lbIdx - 1 + shots.length) % shots.length);
+    } else if (lightbox?.classList.contains('is-open') && visibleShots.length) {
+      if (e.key === 'ArrowRight') openLb(visibleShots[(lbIdx + 1) % visibleShots.length]);
+      if (e.key === 'ArrowLeft') openLb(visibleShots[(lbIdx - 1 + visibleShots.length) % visibleShots.length]);
     }
   });
 
