@@ -3,491 +3,321 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vishwakarma Furniture | Aluminium &amp; Glass Interiors — Sheopur</title>
+    <title>Vishwakarma Furniture | Interactive 3D Aluminium &amp; Glass — Sheopur</title>
     <meta
       name="description"
-      content="Vishwakarma Furniture, Bypass Road, Sheopur (MP). Over 20 years of trusted craftsmanship in custom aluminium doors, etched sliding windows, glass partitions, elevation glass, and ACP solutions."
+      content="Explore Vishwakarma Furniture's interactive 3D aluminium & glass studio. 20+ years serving Bypass Road, Sheopur (MP) with custom doors, sliding windows, partitions, and ACP work."
     />
-    <meta name="theme-color" content="#faf7f2" />
-    <meta property="og:title" content="Vishwakarma Furniture | Aluminium &amp; Glass — Sheopur" />
-    <meta
-      property="og:description"
-      content="Warm, durable, custom-fitted aluminium and glass solutions for homes and offices in Sheopur, Madhya Pradesh."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="./assets/webp/door.webp" />
+    <meta name="theme-color" content="#f3f2ee" />
     <link rel="icon" type="image/webp" href="./assets/webp/logo.webp" />
-    <link
-      rel="preload"
-      as="image"
-      type="image/webp"
-      href="./assets/webp/door.webp"
-      fetchpriority="high"
-    />
 
-    <!-- Timeless Luxury Editorial Fonts: Playfair Display + Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
     <link rel="stylesheet" href="./styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
     <script defer src="./app.js"></script>
   </head>
 
   <body>
-    <!-- ================= HEADER ================= -->
-    <header class="header" id="siteHeader">
-      <div class="container header-inner">
+    <!-- ================= FLOATING GLASS PILL HEADER ================= -->
+    <div class="header-wrap">
+      <header class="header-pill">
         <a href="#home" class="brand" aria-label="Vishwakarma Furniture home">
-          <img
-            src="./assets/webp/logo.webp"
-            alt="Vishwakarma Furniture logo"
-            width="44"
-            height="44"
-            decoding="async"
-          />
-          <span class="brand-text">
+          <img src="./assets/webp/logo.webp" alt="Vishwakarma Furniture logo" width="40" height="40" />
+          <span>
             <strong>Vishwakarma Furniture</strong>
-            <small>Sheopur · Aluminium &amp; Glass</small>
+            <small>Sheopur · 20+ Years</small>
           </span>
         </a>
 
         <nav class="nav" aria-label="Primary navigation">
+          <a href="#configurator">3D Studio</a>
           <a href="#services">Services</a>
           <a href="#work">Gallery</a>
-          <a href="#about">About</a>
           <a href="#reviews">Reviews</a>
           <a href="#team">Owners</a>
           <a href="#contact">Contact</a>
         </nav>
 
-        <div class="header-actions">
-          <a href="tel:+919425127417" class="btn btn-dark btn-sm header-call">
-            Call Now
-          </a>
+        <div class="header-right">
+          <a href="tel:+919425127417" class="btn btn-ink btn-sm header-call">Call Now</a>
           <button
             class="menu-btn"
             id="menuBtn"
             type="button"
             aria-label="Toggle navigation menu"
             aria-expanded="false"
-            aria-controls="mobileMenu"
+            aria-controls="mobileDrawer"
           >
-            <span></span>
-            <span></span>
+            <span></span><span></span>
           </button>
         </div>
-      </div>
+      </header>
 
-      <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-        <div class="container mobile-menu-inner">
-          <a href="#services">Services</a>
-          <a href="#work">Gallery</a>
-          <a href="#about">About</a>
-          <a href="#reviews">Reviews</a>
-          <a href="#team">Owners</a>
-          <a href="#contact">Contact</a>
-          <div class="mobile-menu-ctas">
-            <a href="tel:+919425127417" class="btn btn-dark">Call +91-9425127417</a>
-            <a
-              href="https://wa.me/919425127417?text=Hello%20Vishwakarma%20Furniture%2C%20I%20would%20like%20a%20free%20quote."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-wa"
-            >
-              WhatsApp
-            </a>
-          </div>
+      <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <a href="#configurator">3D Studio</a>
+        <a href="#services">Services</a>
+        <a href="#work">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#team">Owners</a>
+        <a href="#contact">Contact</a>
+        <div class="drawer-btns">
+          <a href="tel:+919425127417" class="btn btn-ink btn-sm">Call +91-9425127417</a>
+          <a
+            href="https://wa.me/919425127417?text=Hello%20Vishwakarma%20Furniture%2C%20I%20would%20like%20a%20free%20quote."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-wa btn-sm"
+          >WhatsApp</a>
         </div>
       </div>
-    </header>
+    </div>
 
     <main>
-      <!-- ================= HERO (Bright Sunlit Editorial Split) ================= -->
+      <!-- ================= HERO (BRIGHT DAYLIGHT INTERACTIVE 3D THREE.JS) ================= -->
       <section class="hero" id="home">
         <div class="container hero-grid">
-          <div class="hero-copy">
-            <span class="eyebrow hero-in" style="--d: 0ms">
-              Bypass Road, Sheopur · 20+ Years of Craft
-            </span>
+          <div>
+            <div class="hero-badge hero-in" style="--d: 0ms">
+              <i aria-hidden="true"></i>
+              Bypass Road, Sheopur · Interactive 3D Studio
+            </div>
+
             <h1 class="hero-title hero-in" style="--d: 80ms">
-              Timeless <em>Aluminium</em> &amp; Glass for Modern Spaces.
+              Framing Light.
+              <span>Building Craft.</span>
             </h1>
+
             <p class="hero-sub hero-in" style="--d: 160ms">
-              Custom doors, etched sliding windows, office glass partitions, and ACP work —
-              carefully measured, built, and fitted for homes and businesses across Sheopur.
+              Modern aluminium doors, etched sliding windows, glass partitions, and ACP
+              interiors — drag the live 3D frame to explore our craftsmanship.
             </p>
+
             <div class="hero-ctas hero-in" style="--d: 240ms">
-              <a href="#contact" class="btn btn-dark">
-                Get a Free Quote
+              <a href="#configurator" class="btn btn-ink">
+                Try 3D Customizer
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M5 12h14M13 5l7 7-7 7" />
                 </svg>
               </a>
-              <a
-                href="https://wa.me/919425127417?text=Hello%20Vishwakarma%20Furniture%2C%20I%20would%20like%20to%20enquire%20about%20aluminium%20and%20glass%20work."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-outline"
-              >
-                WhatsApp Us
-              </a>
+              <a href="#contact" class="btn btn-glass">Get Free Quote</a>
             </div>
 
-            <div class="hero-facts hero-in" style="--d: 320ms">
-              <div>
-                <strong>20+ Years</strong>
-                <span>Sheopur Experience</span>
-              </div>
-              <div>
-                <strong>Mon – Sat</strong>
-                <span>9:00 AM – 7:00 PM</span>
-              </div>
-              <div>
-                <strong>Direct Owners</strong>
-                <span>Vijay &amp; Ajay Jangid</span>
-              </div>
+            <div class="hero-stats hero-in" style="--d: 320ms">
+              <div><strong>20+ Yrs</strong><span>Sheopur Craft</span></div>
+              <div><strong>Mon – Sat</strong><span>9 AM – 7 PM</span></div>
+              <div><strong>Direct</strong><span>Vijay &amp; Ajay Jangid</span></div>
             </div>
           </div>
 
-          <div class="hero-visual hero-in" style="--d: 140ms">
-            <div class="hero-frame hero-frame--main">
-              <img
-                src="./assets/webp/door.webp"
-                alt="Custom woodgrain aluminium door with dark bronze frame installed by Vishwakarma Furniture"
-                width="960"
-                height="1280"
-                fetchpriority="high"
-                decoding="async"
-              />
+          <div class="hero-3d-shell hero-in" style="--d: 140ms">
+            <div class="stage-top-label">
+              <span class="stage-chip">Live 3D Preview</span>
+              <span class="stage-chip">Drag to Rotate</span>
             </div>
-            <div class="hero-frame hero-frame--inset">
-              <img
-                src="./assets/webp/window-etched.webp"
-                alt="White aluminium sliding window with etched floral frosted glass"
-                width="900"
-                height="820"
-                decoding="async"
-              />
-            </div>
-            <div class="hero-badge">
-              <strong>20+</strong>
-              <span>Years of trusted<br />craftsmanship</span>
+
+            <canvas id="hero3d" aria-label="Interactive 3D aluminium and glass sliding door model"></canvas>
+
+            <div class="stage-controls">
+              <div class="sun-group" role="group" aria-label="Lighting time of day">
+                <button type="button" class="sun-btn" data-sun="morning">Morning</button>
+                <button type="button" class="sun-btn is-active" data-sun="noon">Daylight</button>
+                <button type="button" class="sun-btn" data-sun="golden">Golden</button>
+              </div>
+              <button type="button" class="sash-toggle" id="sashToggle">Slide Door Open</button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ================= TRUST STRIP ================= -->
-      <section class="trust-band" aria-label="Our key promises">
-        <div class="container trust-grid">
-          <div class="trust-item">
-            <span class="trust-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M4 20h16M6 16V4h12v12M10 8h4M10 12h4" />
-              </svg>
-            </span>
-            <div>
-              <strong>Custom Measured</strong>
-              <span>Built to fit every opening</span>
-            </div>
-          </div>
-
-          <div class="trust-item">
-            <span class="trust-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M12 2l8 4v6c0 5-3.5 9.5-8 10-4.5-.5-8-5-8-10V6l8-4z" />
-              </svg>
-            </span>
-            <div>
-              <strong>Termite &amp; Weather Safe</strong>
-              <span>Durable aluminium &amp; ACP</span>
-            </div>
-          </div>
-
-          <div class="trust-item">
-            <span class="trust-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 2" />
-              </svg>
-            </span>
-            <div>
-              <strong>On-Time Delivery</strong>
-              <span>Clean fitting on schedule</span>
-            </div>
-          </div>
-
-          <div class="trust-item">
-            <span class="trust-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <circle cx="12" cy="8" r="4" />
-                <path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" />
-              </svg>
-            </span>
-            <div>
-              <strong>Owner Supervised</strong>
-              <span>Personal care on every job</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= SERVICES ================= -->
-      <section class="section" id="services">
+      <!-- ================= LIVE 3D MATERIALITY LAB / CONFIGURATOR ================= -->
+      <section class="section" id="configurator">
         <div class="container">
           <div class="section-head reveal">
             <div>
-              <span class="eyebrow">What We Offer</span>
-              <h2>Our <em>Services</em></h2>
+              <span class="eyebrow">3D Materiality Lab</span>
+              <h2 class="h2">Design your <span>door &amp; window</span>.</h2>
             </div>
-            <p>
-              Thoughtfully fabricated aluminium, glass, and ACP systems for homes, offices,
-              and showrooms in Sheopur.
+            <p class="sec-sub">
+              Preview frame shades, glass types, and ACP inserts live — then send your exact
+              selection to WhatsApp for an instant estimate.
             </p>
           </div>
 
-          <div class="services-grid">
-            <article class="service-card reveal">
-              <div class="card-media">
-                <img
-                  src="./assets/webp/door.webp"
-                  alt="Custom woodgrain aluminium door"
-                  width="960"
-                  height="1280"
-                  loading="lazy"
-                  decoding="async"
-                />
+          <div class="config-card reveal">
+            <div class="config-stage">
+              <div class="unit-3d">
+                <div class="unit-outer" id="cfgOuter">
+                  <div class="unit-interior">
+                    <div class="unit-acp unit-acp--wood" id="cfgAcp"></div>
+                    <div class="unit-leaf unit-leaf--fixed">
+                      <div class="unit-glass glass-clear" id="cfgGlassFixed"></div>
+                    </div>
+                    <div class="unit-leaf unit-leaf--slide" id="cfgSlideLeaf">
+                      <div class="unit-glass glass-clear" id="cfgGlassSlide"></div>
+                      <span class="unit-handle"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="unit-shadow"></div>
               </div>
-              <div class="card-body">
-                <h3>Aluminium Doors</h3>
-                <p>
-                  Custom sliding, folding, and swing doors with sturdy bronze or powder-coated
-                  frames and woodgrain ACP panels.
-                </p>
-                <a
-                  href="https://wa.me/919425127417?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20Aluminium%20Doors."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="card-link"
-                >
-                  Enquire on WhatsApp →
-                </a>
-              </div>
-            </article>
+            </div>
 
-            <article class="service-card reveal">
-              <div class="card-media">
-                <img
-                  src="./assets/webp/window-etched.webp"
-                  alt="White aluminium sliding window with etched floral glass"
-                  width="900"
-                  height="820"
-                  loading="lazy"
-                  decoding="async"
-                />
+            <div class="config-controls">
+              <div class="cfg-group">
+                <h3>1. Aluminium Frame Finish</h3>
+                <div class="swatch-row">
+                  <button type="button" class="swatch-btn is-active" data-frame="#3d2c20" data-label="Matte Bronze">
+                    <span class="swatch-dot" style="background:#3d2c20"></span>Bronze
+                  </button>
+                  <button type="button" class="swatch-btn" data-frame="#9ea5ae" data-label="Brushed Silver">
+                    <span class="swatch-dot" style="background:#b8bec7"></span>Silver
+                  </button>
+                  <button type="button" class="swatch-btn" data-frame="#f3f3f1" data-label="Pure White">
+                    <span class="swatch-dot" style="background:#ffffff"></span>White
+                  </button>
+                  <button type="button" class="swatch-btn" data-frame="#1e2127" data-label="Matte Charcoal">
+                    <span class="swatch-dot" style="background:#1e2127"></span>Charcoal
+                  </button>
+                </div>
               </div>
-              <div class="card-body">
-                <h3>Sliding &amp; Etched Windows</h3>
-                <p>
-                  Smooth-gliding aluminium windows fitted with clear, frosted, or custom
-                  etched glass for natural light and privacy.
-                </p>
-                <a
-                  href="https://wa.me/919425127417?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20Sliding%20Windows."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="card-link"
-                >
-                  Enquire on WhatsApp →
-                </a>
-              </div>
-            </article>
 
-            <article class="service-card reveal">
-              <div class="card-media">
-                <img
-                  src="./assets/webp/glass-partition.webp"
-                  alt="Black-framed office glass partition"
-                  width="225"
-                  height="225"
-                  loading="lazy"
-                  decoding="async"
-                />
+              <div class="cfg-group">
+                <h3>2. Glass Finish</h3>
+                <div class="swatch-row">
+                  <button type="button" class="swatch-btn is-active" data-glass="clear" data-label="Clear Toughened">Clear</button>
+                  <button type="button" class="swatch-btn" data-glass="frosted" data-label="Frosted Privacy">Frosted</button>
+                  <button type="button" class="swatch-btn" data-glass="etched" data-label="Etched Pattern">Etched</button>
+                </div>
               </div>
-              <div class="card-body">
-                <h3>Office Glass Partitions</h3>
-                <p>
-                  Clean black-profile glass dividers for cabins, clinics, and commercial
-                  interiors that feel bright and spacious.
-                </p>
-                <a
-                  href="https://wa.me/919425127417?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20Glass%20Partitions."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="card-link"
-                >
-                  Enquire on WhatsApp →
-                </a>
-              </div>
-            </article>
 
-            <article class="service-card reveal">
-              <div class="card-media">
-                <img
-                  src="./assets/webp/sliding-door.webp"
-                  alt="Minimal frosted interior sliding glass door"
-                  width="860"
-                  height="972"
-                  loading="lazy"
-                  decoding="async"
-                />
+              <div class="cfg-group">
+                <h3>3. ACP Sheet Panel</h3>
+                <div class="swatch-row">
+                  <button type="button" class="swatch-btn is-active" data-acp="wood" data-label="Woodgrain Teak">
+                    <span class="swatch-dot" style="background:#8f5a33"></span>Woodgrain
+                  </button>
+                  <button type="button" class="swatch-btn" data-acp="silver" data-label="Metallic Silver">
+                    <span class="swatch-dot" style="background:#c6cbd2"></span>Silver
+                  </button>
+                  <button type="button" class="swatch-btn" data-acp="slate" data-label="Slate Grey">
+                    <span class="swatch-dot" style="background:#4b5563"></span>Slate
+                  </button>
+                  <button type="button" class="swatch-btn" data-acp="mint" data-label="Mint Accent">
+                    <span class="swatch-dot" style="background:#b7d6c7"></span>Mint
+                  </button>
+                </div>
               </div>
-              <div class="card-body">
-                <h3>Frosted Sliding Doors</h3>
-                <p>
-                  Space-saving interior sliding doors and fitted shower enclosures built on
-                  dependable top and bottom tracks.
-                </p>
-                <a
-                  href="https://wa.me/919425127417?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20Frosted%20Sliding%20Doors."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="card-link"
-                >
-                  Enquire on WhatsApp →
-                </a>
-              </div>
-            </article>
 
-            <article class="service-card reveal">
-              <div class="card-media">
-                <img
-                  src="./assets/webp/facade-glass.webp"
-                  alt="Exterior home elevation with patterned etched glass"
-                  width="900"
-                  height="812"
-                  loading="lazy"
-                  decoding="async"
-                />
+              <div class="cfg-group">
+                <h3>4. Slide Sash Open / Close</h3>
+                <input type="range" min="0" max="100" value="0" id="cfgSlideRange" class="cfg-slider" aria-label="Slide door open or closed" />
               </div>
-              <div class="card-body">
-                <h3>Elevation &amp; Facade Glass</h3>
-                <p>
-                  Decorative exterior glass glazing with custom sandblasted motifs to give
-                  homes and buildings a clean modern front.
-                </p>
-                <a
-                  href="https://wa.me/919425127417?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20Elevation%20Glass."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="card-link"
-                >
-                  Enquire on WhatsApp →
-                </a>
-              </div>
-            </article>
 
-            <article class="service-card reveal">
-              <div class="card-media">
-                <img
-                  src="./assets/webp/workshop.webp"
-                  alt="Stacked ACP sheet shades in woodgrain, metallic, and accent colours"
-                  width="1000"
-                  height="993"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div class="card-body">
-                <h3>ACP &amp; Custom Furniture</h3>
-                <p>
-                  Composite panels in woodgrain, metallic, and solid finishes crafted into
-                  durable shelves, tables, cabinets, and units.
-                </p>
-                <a
-                  href="https://wa.me/919425127417?text=Hello%2C%20I%20would%20like%20a%20quote%20for%20ACP%20and%20Furniture."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="card-link"
-                >
-                  Enquire on WhatsApp →
-                </a>
-              </div>
-            </article>
+              <div class="cfg-summary" id="cfgSummary"></div>
+
+              <a id="cfgWaBtn" href="https://wa.me/919425127417" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-full">
+                Get Quote for This Combo on WhatsApp →
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ================= OUR WORK (Filterable Gallery + Lightbox) ================= -->
-      <section class="section section--sand" id="work">
-        <div class="container">
-          <div class="section-head reveal">
-            <div>
-              <span class="eyebrow">Portfolio</span>
-              <h2>Real <em>Work</em> Gallery</h2>
-            </div>
-
-            <div class="filter-tabs" role="tablist" aria-label="Filter work gallery">
-              <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-              <button type="button" class="filter-btn" data-filter="doors" role="tab" aria-selected="false">Doors</button>
-              <button type="button" class="filter-btn" data-filter="windows" role="tab" aria-selected="false">Windows</button>
-              <button type="button" class="filter-btn" data-filter="glass" role="tab" aria-selected="false">Glass</button>
-              <button type="button" class="filter-btn" data-filter="materials" role="tab" aria-selected="false">ACP Sheets</button>
+      <!-- ================= 3D EXPLODED ISOMETRIC ENGINEERING ================= -->
+      <section class="section" id="engineering">
+        <div class="container eng-grid">
+          <div class="eng-stage" id="engStage">
+            <div class="iso-stack">
+              <div class="iso-layer iso-layer--frame">01 · Heavy Aluminium Section</div>
+              <div class="iso-layer iso-layer--glass">02 · Toughened / Etched Glass</div>
+              <div class="iso-layer iso-layer--acp">03 · Weather-Safe ACP Core</div>
             </div>
           </div>
 
-          <div class="work-grid">
-            <figure class="work-card reveal" data-cat="doors" tabindex="0" role="button">
-              <img src="./assets/webp/door.webp" alt="Woodgrain Aluminium Door" width="960" height="1280" loading="lazy" decoding="async" />
-              <figcaption>
-                <strong>Woodgrain Aluminium Door</strong>
-                <span>Dark bronze frame · Matte black handle</span>
-              </figcaption>
-            </figure>
+          <div class="eng-list reveal">
+            <div>
+              <span class="eyebrow">Built From Inside Out</span>
+              <h2 class="h2">Three layers of <span>durability</span>.</h2>
+            </div>
 
-            <figure class="work-card reveal" data-cat="windows" tabindex="0" role="button">
-              <img src="./assets/webp/window-etched.webp" alt="Etched Sliding Window" width="900" height="820" loading="lazy" decoding="async" />
-              <figcaption>
-                <strong>Etched Sliding Window</strong>
-                <span>White frame · Floral frosted glass</span>
-              </figcaption>
-            </figure>
+            <div class="eng-item">
+              <span class="eng-num">01</span>
+              <div>
+                <h3>Heavy-Gauge Aluminium Frame</h3>
+                <p>Rust-proof, termite-free extruded sections aligned precisely for silent daily sliding and swing.</p>
+              </div>
+            </div>
 
-            <figure class="work-card reveal" data-cat="doors" tabindex="0" role="button">
-              <img src="./assets/webp/sliding-door.webp" alt="Frosted Sliding Door" width="860" height="972" loading="lazy" decoding="async" />
-              <figcaption>
-                <strong>Frosted Sliding Door</strong>
-                <span>Top-track interior glass system</span>
-              </figcaption>
-            </figure>
+            <div class="eng-item">
+              <span class="eng-num">02</span>
+              <div>
+                <h3>Clear, Frosted &amp; Etched Glass</h3>
+                <p>Custom sandblasted patterns and privacy glazing balanced to bring natural daylight inside.</p>
+              </div>
+            </div>
 
-            <figure class="work-card reveal" data-cat="glass" tabindex="0" role="button">
-              <img src="./assets/webp/facade-glass.webp" alt="Exterior Elevation Glass" width="900" height="812" loading="lazy" decoding="async" />
-              <figcaption>
-                <strong>Exterior Glass Elevation</strong>
-                <span>Custom patterned glazing</span>
-              </figcaption>
-            </figure>
+            <div class="eng-item">
+              <span class="eng-num">03</span>
+              <div>
+                <h3>Woodgrain &amp; Metallic ACP Panels</h3>
+                <p>Real stocked panel finishes that deliver the warmth of wood without warping or fading.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <figure class="work-card reveal" data-cat="glass" tabindex="0" role="button">
-              <img src="./assets/webp/glass-partition.webp" alt="Office Glass Partition" width="225" height="225" loading="lazy" decoding="async" />
-              <figcaption>
-                <strong>Office Glass Partition</strong>
-                <span>Black profile divider</span>
-              </figcaption>
-            </figure>
+      <!-- ================= SPATIAL 3D COVERFLOW GALLERY ================= -->
+      <section class="section coverflow-sec" id="work">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">Real Projects</span>
+              <h2 class="h2">Spatial <span>3D Gallery</span>.</h2>
+            </div>
+            <p class="sec-sub">
+              Click any side photo to bring it forward, or click the center photo to inspect
+              it full screen. 100% genuine work from Sheopur.
+            </p>
+          </div>
 
-            <figure class="work-card reveal" data-cat="materials" tabindex="0" role="button">
-              <img src="./assets/webp/workshop.webp" alt="ACP Panel Finish Options" width="1000" height="993" loading="lazy" decoding="async" />
-              <figcaption>
-                <strong>ACP Panel Finishes</strong>
-                <span>Woodgrain, metallic, slate &amp; accents</span>
-              </figcaption>
+          <div class="cf-stage" id="cfStage">
+            <figure class="cf-item">
+              <img src="./assets/webp/door.webp" alt="Woodgrain Aluminium Door" loading="lazy" />
+              <figcaption><strong>Woodgrain Aluminium Door</strong><span>Dark bronze frame · Matte black handle</span></figcaption>
             </figure>
+            <figure class="cf-item">
+              <img src="./assets/webp/window-etched.webp" alt="Etched Sliding Window" loading="lazy" />
+              <figcaption><strong>Etched Sliding Window</strong><span>White frame · Floral frosted glass</span></figcaption>
+            </figure>
+            <figure class="cf-item">
+              <img src="./assets/webp/sliding-door.webp" alt="Frosted Sliding Door" loading="lazy" />
+              <figcaption><strong>Frosted Sliding Door</strong><span>Top-track interior glass system</span></figcaption>
+            </figure>
+            <figure class="cf-item">
+              <img src="./assets/webp/facade-glass.webp" alt="Elevation Glass Facade" loading="lazy" />
+              <figcaption><strong>Elevation Glass Facade</strong><span>Exterior patterned glazing</span></figcaption>
+            </figure>
+            <figure class="cf-item">
+              <img src="./assets/webp/glass-partition.webp" alt="Office Glass Partition" loading="lazy" />
+              <figcaption><strong>Office Glass Partition</strong><span>Black profile commercial divider</span></figcaption>
+            </figure>
+            <figure class="cf-item">
+              <img src="./assets/webp/workshop.webp" alt="ACP Finish Library" loading="lazy" />
+              <figcaption><strong>ACP Sheet Library</strong><span>Woodgrain · Silver · Slate · Mint</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="cf-nav">
+            <button type="button" class="cf-arrow" id="cfPrev" aria-label="Previous photo">←</button>
+            <div class="cf-dots" id="cfDots"></div>
+            <button type="button" class="cf-arrow" id="cfNext" aria-label="Next photo">→</button>
           </div>
         </div>
       </section>
@@ -498,186 +328,170 @@
         <div class="lb-card">
           <img id="lbImg" src="./assets/webp/door.webp" alt="" />
           <div class="lb-foot">
-            <div>
-              <strong id="lbTitle"></strong>
-              <span id="lbSub"></span>
-            </div>
-            <a
-              href="https://wa.me/919425127417?text=Hello%20Vishwakarma%20Furniture%2C%20I%20like%20this%20design%20from%20your%20gallery."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-dark btn-sm"
-            >
-              Ask About This
-            </a>
+            <div><strong id="lbTitle"></strong><span id="lbSub"></span></div>
+            <a href="https://wa.me/919425127417?text=Hello%20Vishwakarma%20Furniture%2C%20I%20like%20this%20design%20from%20your%20gallery." target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm">Enquire</a>
           </div>
         </div>
       </div>
 
-      <!-- ================= ABOUT ================= -->
-      <section class="section" id="about">
-        <div class="container about-grid">
-          <div class="about-visual reveal">
-            <img
-              src="./assets/webp/hero-workshop.webp"
-              alt="ACP sheet shades stocked by Vishwakarma Furniture"
-              width="1400"
-              height="1390"
-              loading="lazy"
-              decoding="async"
-            />
-            <div class="about-caption">
-              <strong>Bypass Road, Sheopur</strong>
-              <span>Serving homes &amp; businesses for 20+ years</span>
+      <!-- ================= BENTO SERVICES (3D TILT CARDS) ================= -->
+      <section class="section" id="services">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="eyebrow">Services</span>
+              <h2 class="h2">What we <span>fabricate</span>.</h2>
             </div>
+            <p class="sec-sub">Custom-measured on site and fitted neatly by our own Bypass Road workshop team.</p>
           </div>
 
-          <div class="about-copy reveal">
-            <span class="eyebrow">About Us</span>
-            <h2>Craftsmanship Built on <em>Trust.</em></h2>
-            <p>
-              Vishwakarma Furniture has been serving Sheopur for more than two decades with
-              dependable aluminium and glass fabrication. Every door, window, partition, and
-              furniture piece is tailored to fit your exact space and aesthetic.
-            </p>
-            <ul class="check-list">
-              <li>Direct consultation with owners Mr. Vijay Jangid &amp; Mr. Ajay Jangid</li>
-              <li>Careful on-site measurement before fabrication begins</li>
-              <li>Strong aluminium sections, clean glass finishes, and smooth hardware</li>
-              <li>Neat installation and timely handover across Sheopur</li>
-            </ul>
-            <a href="#contact" class="btn btn-dark">Book a Free Visit</a>
+          <div class="bento">
+            <article class="b-card b-card--wide reveal">
+              <div class="b-media"><img src="./assets/webp/door.webp" alt="Aluminium Doors" loading="lazy" /></div>
+              <div class="b-body">
+                <span class="b-tag">01 · Doors</span>
+                <h3>Aluminium Doors</h3>
+                <p>Sliding, folding, and swing doors crafted with sturdy bronze or powder-coated frames and woodgrain ACP panels.</p>
+                <a href="https://wa.me/919425127417?text=Hello%2C%20I%20need%20a%20quote%20for%20Aluminium%20Doors." target="_blank" rel="noopener noreferrer" class="b-link">Enquire on WhatsApp →</a>
+              </div>
+            </article>
+
+            <article class="b-card b-card--wide reveal">
+              <div class="b-media"><img src="./assets/webp/window-etched.webp" alt="Etched Sliding Windows" loading="lazy" /></div>
+              <div class="b-body">
+                <span class="b-tag">02 · Windows</span>
+                <h3>Sliding &amp; Etched Windows</h3>
+                <p>Smooth-track windows with custom frosted and floral etched glazing for natural light with privacy.</p>
+                <a href="https://wa.me/919425127417?text=Hello%2C%20I%20need%20a%20quote%20for%20Sliding%20Windows." target="_blank" rel="noopener noreferrer" class="b-link">Enquire on WhatsApp →</a>
+              </div>
+            </article>
+
+            <article class="b-card reveal">
+              <div class="b-media"><img src="./assets/webp/glass-partition.webp" alt="Office Glass Partitions" loading="lazy" /></div>
+              <div class="b-body">
+                <span class="b-tag">03 · Commercial</span>
+                <h3>Office Glass Partitions</h3>
+                <p>Slim black-profile glass dividers for cabins, clinics, and modern workspaces.</p>
+                <a href="https://wa.me/919425127417?text=Hello%2C%20I%20need%20a%20quote%20for%20Glass%20Partitions." target="_blank" rel="noopener noreferrer" class="b-link">Enquire →</a>
+              </div>
+            </article>
+
+            <article class="b-card reveal">
+              <div class="b-media"><img src="./assets/webp/sliding-door.webp" alt="Frosted Sliding Doors" loading="lazy" /></div>
+              <div class="b-body">
+                <span class="b-tag">04 · Interior</span>
+                <h3>Frosted Sliding &amp; Showers</h3>
+                <p>Space-saving frosted interior sliding doors and fitted bathroom glass enclosures.</p>
+                <a href="https://wa.me/919425127417?text=Hello%2C%20I%20need%20a%20quote%20for%20Frosted%20Sliding%20Doors." target="_blank" rel="noopener noreferrer" class="b-link">Enquire →</a>
+              </div>
+            </article>
+
+            <article class="b-card reveal">
+              <div class="b-media"><img src="./assets/webp/facade-glass.webp" alt="Elevation Glass" loading="lazy" /></div>
+              <div class="b-body">
+                <span class="b-tag">05 · Exterior</span>
+                <h3>Elevation &amp; Facade Glass</h3>
+                <p>Large-format decorative glass panels with sandblasted motifs for home fronts.</p>
+                <a href="https://wa.me/919425127417?text=Hello%2C%20I%20need%20a%20quote%20for%20Elevation%20Glass." target="_blank" rel="noopener noreferrer" class="b-link">Enquire →</a>
+              </div>
+            </article>
+
+            <article class="b-card b-card--wide reveal">
+              <div class="b-media"><img src="./assets/webp/workshop.webp" alt="ACP & Custom Furniture" loading="lazy" /></div>
+              <div class="b-body">
+                <span class="b-tag">06 · Materials</span>
+                <h3>ACP Panels &amp; Custom Furniture</h3>
+                <p>Multiple finishes in woodgrain, metallic silver, slate, and accent sheets for bespoke cabinets, shelves, and display units.</p>
+                <a href="https://wa.me/919425127417?text=Hello%2C%20I%20need%20a%20quote%20for%20ACP%20and%20Furniture." target="_blank" rel="noopener noreferrer" class="b-link">Enquire on WhatsApp →</a>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
       <!-- ================= REVIEWS ================= -->
-      <section class="section section--sand" id="reviews">
+      <section class="section" id="reviews">
         <div class="container">
           <div class="section-head reveal">
             <div>
-              <span class="eyebrow">Customer Stories</span>
-              <h2>Words from <em>Sheopur</em></h2>
+              <span class="eyebrow">Reviews</span>
+              <h2 class="h2">Trusted across <span>Sheopur</span>.</h2>
             </div>
-            <p>Genuine feedback from homeowners, business owners, and architects we worked with.</p>
+            <p class="sec-sub">Real feedback from homeowners, business owners, and architects we worked with.</p>
           </div>
 
           <div class="reviews-grid">
-            <article class="review-card reveal">
-              <div>
-                <div class="stars" aria-label="Customer quote mark">“</div>
-                <p>
-                  Great service and premium quality work. The aluminium sliding doors we got for
-                  our home are not only beautiful but also extremely durable. The team finished
-                  everything right on time.
-                </p>
-              </div>
-              <div class="reviewer">
-                <img src="./assets/webp/client-piyush.webp" alt="Piyush Jangid" width="52" height="52" loading="lazy" />
-                <div>
-                  <strong>Piyush Jangid</strong>
-                  <span>Homeowner, Sheopur</span>
-                </div>
+            <article class="r-card reveal">
+              <p>“Great service and premium quality work. The aluminium sliding doors we got for our home are beautiful and extremely durable. Completed right on time.”</p>
+              <div class="r-author">
+                <img src="./assets/webp/client-piyush.webp" alt="Piyush Jangid" width="48" height="48" loading="lazy" />
+                <div><strong>Piyush Jangid</strong><span>Homeowner, Sheopur</span></div>
               </div>
             </article>
 
-            <article class="review-card reveal">
-              <div>
-                <div class="stars" aria-label="Customer quote mark">“</div>
-                <p>
-                  Professional and on-time delivery. The glass partitions for our office
-                  transformed our workspace, making it feel brighter and more modern. They
-                  understood our requirements clearly.
-                </p>
-              </div>
-              <div class="reviewer">
-                <img src="./assets/webp/client-ram.webp" alt="Ram Jangid" width="52" height="52" loading="lazy" />
-                <div>
-                  <strong>Ram Jangid</strong>
-                  <span>Business Owner, Sheopur</span>
-                </div>
+            <article class="r-card reveal">
+              <p>“Professional and on-time delivery. The glass partitions for our office transformed our workspace, making it modern and spacious.”</p>
+              <div class="r-author">
+                <img src="./assets/webp/client-ram.webp" alt="Ram Jangid" width="48" height="48" loading="lazy" />
+                <div><strong>Ram Jangid</strong><span>Business Owner, Sheopur</span></div>
               </div>
             </article>
 
-            <article class="review-card reveal">
-              <div>
-                <div class="stars" aria-label="Customer quote mark">“</div>
-                <p>
-                  Modern designs and very durable. We got our entire home done with aluminium
-                  windows and doors from Vishwakarma Furniture. The finishing is neat and built
-                  to last.
-                </p>
-              </div>
-              <div class="reviewer">
-                <img src="./assets/webp/client-mohit.webp" alt="Mohit Jangid" width="52" height="52" loading="lazy" />
-                <div>
-                  <strong>Mohit Jangid</strong>
-                  <span>Architect, Sheopur</span>
-                </div>
+            <article class="r-card reveal">
+              <p>“Modern designs and very durable. We got our entire home fitted with aluminium windows and doors. Neat finishing built to last.”</p>
+              <div class="r-author">
+                <img src="./assets/webp/client-mohit.webp" alt="Mohit Jangid" width="48" height="48" loading="lazy" />
+                <div><strong>Mohit Jangid</strong><span>Architect, Sheopur</span></div>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ================= OWNERS / TEAM ================= -->
+      <!-- ================= OWNERS ================= -->
       <section class="section" id="team">
         <div class="container">
           <div class="section-head reveal">
             <div>
-              <span class="eyebrow">Leadership</span>
-              <h2>Meet the <em>Owners</em></h2>
+              <span class="eyebrow">Direct Owners</span>
+              <h2 class="h2">Speak to the <span>founders</span>.</h2>
             </div>
-            <p>Call or message directly for site measurements, finish samples, and clear pricing.</p>
+            <p class="sec-sub">Personal supervision from first measurement to final fitting.</p>
           </div>
 
           <div class="team-grid">
-            <article class="owner-card reveal">
-              <div class="owner-photo">
-                <img src="./assets/webp/owner-vijay.webp" alt="Mr. Vijay Jangid" width="640" height="788" loading="lazy" />
-              </div>
-              <div class="owner-body">
-                <h3>Mr. Vijay Jangid</h3>
-                <span class="owner-role">Owner · Vishwakarma Furniture</span>
-                <div class="owner-links">
+            <article class="o-card reveal">
+              <img src="./assets/webp/owner-vijay.webp" alt="Mr. Vijay Jangid" loading="lazy" />
+              <div class="o-body">
+                <div>
+                  <h3>Mr. Vijay Jangid</h3>
+                  <span class="o-role">Owner · Vishwakarma Furniture</span>
+                </div>
+                <div class="o-links">
                   <a href="tel:+919425127417">+91-9425127417</a>
                   <a href="mailto:vijayjangid7417@gmail.com">vijayjangid7417@gmail.com</a>
                 </div>
-                <div class="owner-actions">
-                  <a href="tel:+919425127417" class="btn btn-dark btn-sm">Call</a>
-                  <a
-                    href="https://wa.me/919425127417?text=Hello%20Vijay%20ji%2C%20I%20would%20like%20to%20enquire."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn-outline btn-sm"
-                  >
-                    WhatsApp
-                  </a>
+                <div class="o-btns">
+                  <a href="tel:+919425127417" class="btn btn-ink btn-sm">Call</a>
+                  <a href="https://wa.me/919425127417?text=Hello%20Vijay%20ji%2C%20I%20would%20like%20to%20enquire." target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">WhatsApp</a>
                 </div>
               </div>
             </article>
 
-            <article class="owner-card reveal">
-              <div class="owner-photo">
-                <img src="./assets/webp/owner-ajay.webp" alt="Mr. Ajay Jangid" width="640" height="738" loading="lazy" />
-              </div>
-              <div class="owner-body">
-                <h3>Mr. Ajay Jangid</h3>
-                <span class="owner-role">Owner · Vishwakarma Furniture</span>
-                <div class="owner-links">
+            <article class="o-card reveal">
+              <img src="./assets/webp/owner-ajay.webp" alt="Mr. Ajay Jangid" loading="lazy" />
+              <div class="o-body">
+                <div>
+                  <h3>Mr. Ajay Jangid</h3>
+                  <span class="o-role">Owner · Vishwakarma Furniture</span>
+                </div>
+                <div class="o-links">
                   <a href="tel:+919753187652">+91-9753187652</a>
                   <a href="mailto:ajayjangid01@gmail.com">ajayjangid01@gmail.com</a>
                 </div>
-                <div class="owner-actions">
-                  <a href="tel:+919753187652" class="btn btn-dark btn-sm">Call</a>
-                  <a
-                    href="https://wa.me/919753187652?text=Hello%20Ajay%20ji%2C%20I%20would%20like%20to%20enquire."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn-outline btn-sm"
-                  >
-                    WhatsApp
-                  </a>
+                <div class="o-btns">
+                  <a href="tel:+919753187652" class="btn btn-ink btn-sm">Call</a>
+                  <a href="https://wa.me/919753187652?text=Hello%20Ajay%20ji%2C%20I%20would%20like%20to%20enquire." target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">WhatsApp</a>
                 </div>
               </div>
             </article>
@@ -686,81 +500,59 @@
       </section>
 
       <!-- ================= CONTACT ================= -->
-      <section class="section section--sand" id="contact">
+      <section class="section" id="contact">
         <div class="container">
           <div class="section-head reveal">
             <div>
-              <span class="eyebrow">Get In Touch</span>
-              <h2>Request a Free <em>Quote</em></h2>
+              <span class="eyebrow">Contact</span>
+              <h2 class="h2">Request a <span>Free Quote</span>.</h2>
             </div>
-            <p>Visit our workshop on Bypass Road, Sheopur, or send your project requirements below.</p>
+            <p class="sec-sub">Bypass Road, Sheopur — open Monday to Saturday, 9:00 AM to 7:00 PM.</p>
           </div>
 
           <div class="contact-grid">
-            <div class="contact-info reveal">
-              <div class="info-item">
-                <h3>Workshop Address</h3>
+            <div class="c-panel reveal">
+              <div class="c-row">
+                <h3>Address</h3>
                 <p>Bypass Road, Sheopur, Madhya Pradesh 476001</p>
               </div>
-              <div class="info-item">
-                <h3>Phone Numbers</h3>
+              <div class="c-row">
+                <h3>Phone</h3>
                 <a href="tel:+919425127417">+91-9425127417 (Mr. Vijay Jangid)</a>
                 <a href="tel:+919753187652">+91-9753187652 (Mr. Ajay Jangid)</a>
               </div>
-              <div class="info-item">
+              <div class="c-row">
                 <h3>Email</h3>
                 <a href="mailto:vijayjangid7417@gmail.com">vijayjangid7417@gmail.com</a>
                 <a href="mailto:ajayjangid01@gmail.com">ajayjangid01@gmail.com</a>
               </div>
-              <div class="info-item">
-                <h3>Opening Hours</h3>
-                <p>Monday – Saturday: 9:00 AM – 7:00 PM</p>
-                <p>Sunday: Closed</p>
-              </div>
-              <div class="contact-btns">
-                <a
-                  href="https://wa.me/919425127417?text=Hello%20Vishwakarma%20Furniture%2C%20I%20would%20like%20a%20free%20quote."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-wa btn-sm"
-                >
-                  WhatsApp
-                </a>
-                <a
-                  href="https://www.instagram.com/teamvishwakarmafurniture/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-outline btn-sm"
-                >
-                  Instagram
-                </a>
+              <div class="c-row">
+                <h3>Hours &amp; Instagram</h3>
+                <p>Monday – Saturday: 9:00 AM – 7:00 PM · Sunday: Closed</p>
+                <a href="https://www.instagram.com/teamvishwakarmafurniture/" target="_blank" rel="noopener noreferrer">@teamvishwakarmafurniture</a>
               </div>
             </div>
 
-            <form
-              class="quote-form reveal"
-              action="https://formsubmit.co/piyushjangid0001@gmail.com"
-              method="POST"
-            >
+            <form class="c-form reveal" action="https://formsubmit.co/piyushjangid0001@gmail.com" method="POST">
               <input type="hidden" name="_subject" value="New Enquiry — Vishwakarma Furniture" />
               <input type="hidden" name="_template" value="table" />
               <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" />
 
-              <div class="form-row">
+              <div class="f-row">
                 <div class="field">
                   <label for="name">Full Name</label>
-                  <input type="text" id="name" name="name" placeholder="Enter your name" autocomplete="name" required />
+                  <input type="text" id="name" name="name" placeholder="Your name" required />
                 </div>
                 <div class="field">
                   <label for="phone">Phone Number</label>
-                  <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" autocomplete="tel" required />
+                  <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" required />
                 </div>
               </div>
 
-              <div class="form-row">
+              <div class="f-row">
                 <div class="field">
                   <label for="email">Email Address</label>
-                  <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+                  <input type="email" id="email" name="email" placeholder="you@example.com" required />
                 </div>
                 <div class="field">
                   <label for="service">Service Required</label>
@@ -772,23 +564,16 @@
                     <option value="Frosted Sliding Doors">Frosted Sliding Doors</option>
                     <option value="Elevation & Facade Glass">Elevation &amp; Facade Glass</option>
                     <option value="ACP & Custom Furniture">ACP &amp; Custom Furniture</option>
-                    <option value="Other">Other</option>
                   </select>
                 </div>
               </div>
 
               <div class="field">
                 <label for="message">Project Details</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows="4"
-                  placeholder="Share room type, approximate size, or location in Sheopur..."
-                  required
-                ></textarea>
+                <textarea id="message" name="message" placeholder="Room type, approximate size, or location in Sheopur..." required></textarea>
               </div>
 
-              <button type="submit" class="btn btn-dark btn-full">Send Enquiry</button>
+              <button type="submit" class="btn btn-ink btn-full">Send Enquiry</button>
             </form>
           </div>
 
@@ -801,71 +586,59 @@
               allowfullscreen
               referrerpolicy="no-referrer-when-downgrade"
             ></iframe>
-            <div class="map-wait" id="mapWait">Loading map of Bypass Road, Sheopur…</div>
+            <div class="map-wait" id="mapWait">Loading Bypass Road, Sheopur map…</div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- ================= FOOTER ================= -->
     <footer class="footer">
-      <div class="container footer-grid">
-        <div>
-          <strong class="footer-brand">Vishwakarma Furniture</strong>
-          <p class="footer-desc">
-            Trusted aluminium doors, windows, glass partitions, and ACP work in Sheopur,
-            Madhya Pradesh for over 20 years.
-          </p>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <strong class="f-brand">Vishwakarma Furniture</strong>
+            <p>20+ years of aluminium doors, windows, glass partitions, and ACP work in Sheopur, MP.</p>
+          </div>
+          <div>
+            <h4>Navigate</h4>
+            <ul>
+              <li><a href="#configurator">3D Studio</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#work">Gallery</a></li>
+              <li><a href="#reviews">Reviews</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="tel:+919425127417">+91-9425127417</a></li>
+              <li><a href="tel:+919753187652">+91-9753187652</a></li>
+              <li><a href="mailto:vijayjangid7417@gmail.com">vijayjangid7417@gmail.com</a></li>
+              <li>Bypass Road, Sheopur, MP 476001</li>
+            </ul>
+          </div>
         </div>
-
-        <div>
-          <h4>Explore</h4>
-          <ul>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#work">Gallery</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#reviews">Reviews</a></li>
-            <li><a href="#team">Owners</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
+        <div class="footer-bottom">
+          <span>&copy; 2026 Vishwakarma Furniture. All rights reserved.</span>
+          <span>Designed by Piyush Jangid</span>
         </div>
-
-        <div>
-          <h4>Contact</h4>
-          <ul>
-            <li><a href="tel:+919425127417">+91-9425127417</a></li>
-            <li><a href="tel:+919753187652">+91-9753187652</a></li>
-            <li><a href="mailto:vijayjangid7417@gmail.com">vijayjangid7417@gmail.com</a></li>
-            <li>Bypass Road, Sheopur, MP 476001</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="container footer-bottom">
-        <span>&copy; 2026 Vishwakarma Furniture. All rights reserved.</span>
-        <span>Designed by Piyush Jangid</span>
       </div>
     </footer>
 
-    <!-- Floating Quick Call & WhatsApp Buttons -->
-    <div class="float-dock" aria-label="Quick contact">
-      <a href="tel:+919425127417" class="float-btn float-btn--call" aria-label="Call +91-9425127417">
+    <!-- Floating Quick Call & WhatsApp Dock -->
+    <div class="dock" aria-label="Quick contact">
+      <a href="tel:+919425127417" class="dock-call">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
         </svg>
-        <span>Call</span>
+        Call
       </a>
-      <a
-        href="https://wa.me/919425127417?text=Hello%20Vishwakarma%20Furniture%2C%20I%20would%20like%20to%20enquire."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="float-btn float-btn--wa"
-        aria-label="WhatsApp Vishwakarma Furniture"
-      >
+      <a href="https://wa.me/919425127417?text=Hello%20Vishwakarma%20Furniture%2C%20I%20would%20like%20to%20enquire." target="_blank" rel="noopener noreferrer" class="dock-wa">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.08L2 22l5.06-1.52A9.9 9.9 0 1 0 12.04 2Zm5.8 14.08c-.24.68-1.42 1.3-1.95 1.37-.5.08-1.13.11-1.82-.11a16.4 16.4 0 0 1-1.65-.61c-2.9-1.26-4.8-4.2-4.94-4.4-.15-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.41c.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.3-.13.6.17.29.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.15.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.08.13.08.73-.17 1.4Z" />
         </svg>
-        <span>WhatsApp</span>
+        WhatsApp
       </a>
     </div>
   </body>
