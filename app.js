@@ -20,6 +20,11 @@
 
   const updateHeader = () => {
     header?.classList.toggle('is-solid', window.scrollY > 56 || navOverlay?.classList.contains('is-open'));
+    const bar = document.getElementById('readBar');
+    if (bar) {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      bar.style.transform = `scaleX(${Math.min(1, window.scrollY / max)})`;
+    }
   };
   window.addEventListener('scroll', updateHeader, { passive: true });
   updateHeader();
@@ -113,8 +118,29 @@
 
   if (compareRange) {
     setCompare(compareRange.value);
-    compareRange.addEventListener('input', (e) => setCompare(e.target.value));
+    compareRange.addEventListener('input', (e) => {
+      setCompare(e.target.value);
+      document.querySelectorAll('.cmp-preset').forEach((b) => b.classList.remove('is-active'));
+    });
+    document.querySelectorAll('.cmp-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cmp-preset').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const v = Number(btn.getAttribute('data-val'));
+        compareRange.value = v;
+        setCompare(v);
+      });
+    });
   }
+
+  /* Horizontal gallery rail arrows */
+  const printRail = document.getElementById('compactGrid');
+  document.getElementById('galPrev')?.addEventListener('click', () => {
+    printRail?.scrollBy({ left: -340, behavior: 'smooth' });
+  });
+  document.getElementById('galNext')?.addEventListener('click', () => {
+    printRail?.scrollBy({ left: 340, behavior: 'smooth' });
+  });
 
   /* ---------- 5. Compact Gallery Filter & Museum Lightbox ---------- */
   const galTabs = Array.from(document.querySelectorAll('.gal-tab'));
@@ -150,6 +176,10 @@
     lbImg.alt = img.alt;
     lbTitle.textContent = fig.getAttribute('data-title') || '';
     lbSub.textContent = fig.getAttribute('data-sub') || '';
+    const lbWa = document.getElementById('lbWa');
+    if (lbWa) {
+      lbWa.href = `https://wa.me/919425127417?text=${encodeURIComponent(`Hello Vishwakarma Furniture, I would like details about ${lbTitle.textContent}.`)}`;
+    }
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';

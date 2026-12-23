@@ -33,6 +33,7 @@
   <body>
     <!-- ================= ULTRA-SLIM FLAGSHIP HEADER ================= -->
     <header class="header" id="siteHeader">
+      <div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
       <div class="header-inner">
         <a href="#home" class="brand" aria-label="Vishwakarma Furniture home">
           <img src="./assets/webp/logo.webp" alt="Vishwakarma Furniture emblem" width="32" height="32" />
@@ -295,27 +296,31 @@
         </div>
       </section>
 
-      <!-- ================= 3. PROCESS STRIP (Minimal Hairline Flow) ================= -->
+      <!-- ================= 3. PROCESS STRIP (Serif Editorial Timeline) ================= -->
       <section class="process-sec" aria-label="How we work">
         <div class="wrap">
+          <div class="process-head reveal">
+            <span class="label">The Process</span>
+            <p>Measured, fabricated, and installed directly by our Sheopur workshop.</p>
+          </div>
           <div class="process-grid reveal">
             <div class="proc-step">
-              <span>01</span>
+              <em>01</em>
               <h3>Site Measurement</h3>
               <p>Exact dimensions captured on site in Sheopur before cutting begins.</p>
             </div>
             <div class="proc-step">
-              <span>02</span>
+              <em>02</em>
               <h3>Finish Selection</h3>
               <p>Pick your aluminium profile, glass type, etching, and ACP shade.</p>
             </div>
             <div class="proc-step">
-              <span>03</span>
+              <em>03</em>
               <h3>Workshop Fabrication</h3>
               <p>Cleanly assembled by our team on Bypass Road with dependable hardware.</p>
             </div>
             <div class="proc-step">
-              <span>04</span>
+              <em>04</em>
               <h3>Neat Installation</h3>
               <p>Smooth glide check and timely handover under owner supervision.</p>
             </div>
@@ -323,64 +328,106 @@
         </div>
       </section>
 
-      <!-- ================= 4. COMPACT REFINED GALLERY (No Giant Images!) ================= -->
+      <!-- ================= 4. CURATED HORIZONTAL GALLERY SHELF (Compact & Luxury) ================= -->
       <section class="gallery-sec" id="lookbook">
         <div class="wrap">
           <div class="sec-top reveal">
             <div>
-              <span class="label">Selected Gallery</span>
+              <span class="label">Curated Archive</span>
               <h2 class="gal-title">Work &amp; <em>References.</em></h2>
             </div>
-            <div class="gal-tabs" role="tablist" aria-label="Filter gallery">
-              <button type="button" class="gal-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-              <button type="button" class="gal-tab" data-filter="real" role="tab" aria-selected="false">Real Work</button>
-              <button type="button" class="gal-tab" data-filter="ref" role="tab" aria-selected="false">Design Reference</button>
-              <button type="button" class="gal-tab" data-filter="stock" role="tab" aria-selected="false">Materials</button>
+
+            <div class="gal-toolbar">
+              <div class="gal-tabs" role="tablist" aria-label="Filter gallery">
+                <button type="button" class="gal-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+                <button type="button" class="gal-tab" data-filter="real" role="tab" aria-selected="false">Real Work</button>
+                <button type="button" class="gal-tab" data-filter="ref" role="tab" aria-selected="false">References</button>
+                <button type="button" class="gal-tab" data-filter="stock" role="tab" aria-selected="false">Materials</button>
+              </div>
+              <div class="rail-arrows" aria-label="Scroll gallery">
+                <button type="button" class="rail-btn" id="galPrev" aria-label="Previous items">←</button>
+                <button type="button" class="rail-btn" id="galNext" aria-label="Next items">→</button>
+              </div>
             </div>
           </div>
+        </div>
 
-          <div class="compact-grid reveal" id="compactGrid">
-            <figure class="lb-shot c-tile" data-cat="real" tabindex="0" role="button" data-title="Woodgrain Aluminium Door" data-sub="Real Work · Dark bronze frame & matte black handle">
-              <div class="c-thumb"><img src="./assets/webp/door.webp" alt="Installed woodgrain aluminium door with dark bronze frame" loading="lazy" /></div>
-              <figcaption><strong>Woodgrain Aluminium Door</strong><span>Real Work</span></figcaption>
-            </figure>
+        <div class="print-rail" id="compactGrid">
+          <figure class="lb-shot p-item p-item--tall" data-cat="real" tabindex="0" role="button" data-title="Woodgrain Aluminium Door" data-sub="Real Work · Dark bronze frame & matte black handle">
+            <span class="p-idx">01 — Real Work</span>
+            <div class="p-frame">
+              <img src="./assets/webp/door.webp" alt="Installed woodgrain aluminium door with dark bronze frame" loading="lazy" />
+              <span class="p-view">View ↗</span>
+            </div>
+            <figcaption><strong>Woodgrain Aluminium Door</strong><span>Dark bronze frame</span></figcaption>
+          </figure>
 
-            <figure class="lb-shot c-tile" data-cat="real" tabindex="0" role="button" data-title="Etched Sliding Window" data-sub="Real Work · White frame & floral frosted glass">
-              <div class="c-thumb"><img src="./assets/webp/window-etched.webp" alt="White aluminium sliding window with floral etched glass" loading="lazy" /></div>
-              <figcaption><strong>Etched Sliding Window</strong><span>Real Work</span></figcaption>
-            </figure>
+          <figure class="lb-shot p-item p-item--low" data-cat="ref" tabindex="0" role="button" data-title="Courtyard Sliding System" data-sub="Design Reference · Slim bronze aluminium profile">
+            <span class="p-idx">02 — Reference</span>
+            <div class="p-frame">
+              <img src="./assets/webp/showcase-window.webp" alt="Minimalist dark bronze sliding window overlooking sunlit courtyard" loading="lazy" />
+              <span class="p-view">View ↗</span>
+            </div>
+            <figcaption><strong>Courtyard Sliding Window</strong><span>Slim bronze aluminium</span></figcaption>
+          </figure>
 
-            <figure class="lb-shot c-tile" data-cat="ref" tabindex="0" role="button" data-title="Courtyard Sliding System" data-sub="Design Reference · Slim bronze aluminium profile">
-              <div class="c-thumb"><img src="./assets/webp/showcase-window.webp" alt="Minimalist dark bronze sliding window overlooking sunlit courtyard" loading="lazy" /></div>
-              <figcaption><strong>Courtyard Sliding Window</strong><span>Design Reference</span></figcaption>
-            </figure>
+          <figure class="lb-shot p-item p-item--tall" data-cat="real" tabindex="0" role="button" data-title="Etched Sliding Window" data-sub="Real Work · White frame & floral frosted glass">
+            <span class="p-idx">03 — Real Work</span>
+            <div class="p-frame">
+              <img src="./assets/webp/window-etched.webp" alt="White aluminium sliding window with floral etched glass" loading="lazy" />
+              <span class="p-view">View ↗</span>
+            </div>
+            <figcaption><strong>Etched Sliding Window</strong><span>Floral frosted glazing</span></figcaption>
+          </figure>
 
-            <figure class="lb-shot c-tile" data-cat="ref" tabindex="0" role="button" data-title="Acoustic Glass Partition" data-sub="Design Reference · Matte black & bronze frame">
-              <div class="c-thumb"><img src="./assets/webp/showcase-partition.webp" alt="Modern bronze and black glass office partition" loading="lazy" /></div>
-              <figcaption><strong>Office Glass Partition</strong><span>Design Reference</span></figcaption>
-            </figure>
+          <figure class="lb-shot p-item p-item--low" data-cat="ref" tabindex="0" role="button" data-title="Acoustic Glass Partition" data-sub="Design Reference · Matte black & bronze frame">
+            <span class="p-idx">04 — Reference</span>
+            <div class="p-frame">
+              <img src="./assets/webp/showcase-partition.webp" alt="Modern bronze and black glass office partition" loading="lazy" />
+              <span class="p-view">View ↗</span>
+            </div>
+            <figcaption><strong>Office Glass Partition</strong><span>Acoustic black-bronze grid</span></figcaption>
+          </figure>
 
-            <figure class="lb-shot c-tile" data-cat="ref" tabindex="0" role="button" data-title="Shower & Frosted Door" data-sub="Design Reference · Toughened glass & bronze hardware">
-              <div class="c-thumb"><img src="./assets/webp/showcase-shower.webp" alt="Frameless glass shower enclosure and frosted sliding door" loading="lazy" /></div>
-              <figcaption><strong>Shower &amp; Frosted Door</strong><span>Design Reference</span></figcaption>
-            </figure>
+          <figure class="lb-shot p-item p-item--tall" data-cat="ref" tabindex="0" role="button" data-title="Shower & Frosted Door" data-sub="Design Reference · Toughened glass & bronze hardware">
+            <span class="p-idx">05 — Reference</span>
+            <div class="p-frame">
+              <img src="./assets/webp/showcase-shower.webp" alt="Frameless glass shower enclosure and frosted sliding door" loading="lazy" />
+              <span class="p-view">View ↗</span>
+            </div>
+            <figcaption><strong>Shower &amp; Frosted Door</strong><span>Frameless toughened glass</span></figcaption>
+          </figure>
 
-            <figure class="lb-shot c-tile" data-cat="real" tabindex="0" role="button" data-title="Exterior Elevation Glass" data-sub="Real Work · Patterned sandblasted facade">
-              <div class="c-thumb"><img src="./assets/webp/facade-glass.webp" alt="Exterior home elevation with patterned etched glass" loading="lazy" /></div>
-              <figcaption><strong>Elevation Glass</strong><span>Real Work</span></figcaption>
-            </figure>
+          <figure class="lb-shot p-item p-item--low" data-cat="real" tabindex="0" role="button" data-title="Exterior Elevation Glass" data-sub="Real Work · Patterned sandblasted facade">
+            <span class="p-idx">06 — Real Work</span>
+            <div class="p-frame">
+              <img src="./assets/webp/facade-glass.webp" alt="Exterior home elevation with patterned etched glass" loading="lazy" />
+              <span class="p-view">View ↗</span>
+            </div>
+            <figcaption><strong>Elevation Glass</strong><span>Patterned exterior facade</span></figcaption>
+          </figure>
 
-            <figure class="lb-shot c-tile" data-cat="real" tabindex="0" role="button" data-title="Frosted Sliding Door" data-sub="Real Work · Slim top-rail interior system">
-              <div class="c-thumb"><img src="./assets/webp/sliding-door.webp" alt="Minimal frosted glass interior sliding door" loading="lazy" /></div>
-              <figcaption><strong>Frosted Sliding Door</strong><span>Real Work</span></figcaption>
-            </figure>
+          <figure class="lb-shot p-item p-item--tall" data-cat="real" tabindex="0" role="button" data-title="Frosted Sliding Door" data-sub="Real Work · Slim top-rail interior system">
+            <span class="p-idx">07 — Real Work</span>
+            <div class="p-frame">
+              <img src="./assets/webp/sliding-door.webp" alt="Minimal frosted glass interior sliding door" loading="lazy" />
+              <span class="p-view">View ↗</span>
+            </div>
+            <figcaption><strong>Frosted Sliding Door</strong><span>Top-track interior door</span></figcaption>
+          </figure>
 
-            <figure class="lb-shot c-tile" data-cat="stock" tabindex="0" role="button" data-title="ACP Sheet Finish Library" data-sub="Real Stock · Woodgrain, silver, slate & mint">
-              <div class="c-thumb"><img src="./assets/webp/workshop.webp" alt="Stacked ACP composite sheet finishes" loading="lazy" /></div>
-              <figcaption><strong>ACP Finish Library</strong><span>Materials</span></figcaption>
-            </figure>
-          </div>
-          <p class="gal-note">Click any thumbnail to open full-screen view with arrow navigation.</p>
+          <figure class="lb-shot p-item p-item--low" data-cat="stock" tabindex="0" role="button" data-title="ACP Sheet Finish Library" data-sub="Real Stock · Woodgrain, silver, slate & mint">
+            <span class="p-idx">08 — Materials</span>
+            <div class="p-frame">
+              <img src="./assets/webp/workshop.webp" alt="Stacked ACP composite sheet finishes" loading="lazy" />
+              <span class="p-view">View ↗</span>
+            </div>
+            <figcaption><strong>ACP Finish Library</strong><span>Woodgrain · Silver · Slate</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="wrap">
+          <p class="gal-note">Swipe or use arrows to browse · Click any print for full view.</p>
         </div>
       </section>
 
@@ -388,8 +435,15 @@
       <section class="glass-demo-sec" id="glass-demo">
         <div class="wrap">
           <div class="sec-top reveal">
-            <span class="label">Interactive Glass Study</span>
-            <p>Drag across the partition to compare crystal-clear acoustic glazing with privacy frosted film.</p>
+            <div>
+              <span class="label">Interactive Glass Study</span>
+              <h2 class="gal-title">Clear vs. <em>Privacy Frosted.</em></h2>
+            </div>
+            <div class="cmp-presets" role="group" aria-label="Glass preset views">
+              <button type="button" class="cmp-preset" data-val="12">Frosted</button>
+              <button type="button" class="cmp-preset is-active" data-val="50">Split</button>
+              <button type="button" class="cmp-preset" data-val="88">Clear</button>
+            </div>
           </div>
 
           <div class="compare-stage reveal" id="compareStage">
@@ -618,19 +672,22 @@
 
     <!-- ================= QUIET FLAGSHIP FOOTER ================= -->
     <footer class="footer">
-      <div class="wrap footer-inner">
-        <div>
-          <strong>Vishwakarma Furniture</strong>
-          <span>Bypass Road, Sheopur, MP 476001</span>
+      <div class="wrap">
+        <div class="footer-brand-line" aria-hidden="true">Vishwakarma <em>Furniture</em></div>
+        <div class="footer-inner">
+          <div>
+            <strong>Sheopur Showroom</strong>
+            <span>Bypass Road, Sheopur, MP 476001</span>
+          </div>
+          <div class="footer-links">
+            <a href="#systems">Systems</a>
+            <a href="#lookbook">Gallery</a>
+            <a href="#glass-demo">Glass</a>
+            <a href="#studio">Studio</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <span class="footer-copy">&copy; 2026 Vishwakarma Furniture · Designed by Piyush Jangid</span>
         </div>
-        <div class="footer-links">
-          <a href="#systems">Systems</a>
-          <a href="#lookbook">Lookbook</a>
-          <a href="#glass-demo">Glass</a>
-          <a href="#studio">Studio</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <span class="footer-copy">&copy; 2026 Vishwakarma Furniture · Designed by Piyush Jangid</span>
       </div>
     </footer>
 
@@ -652,9 +709,18 @@
       <button type="button" class="lb-arrow lb-next" id="lbNext" aria-label="Next">›</button>
       <figure class="lb-fig">
         <img id="lbImg" src="./assets/webp/showcase-window.webp" alt="" />
-        <figcaption>
-          <strong id="lbTitle"></strong>
-          <span id="lbSub"></span>
+        <figcaption class="lb-cap">
+          <div>
+            <strong id="lbTitle"></strong>
+            <span id="lbSub"></span>
+          </div>
+          <a
+            id="lbWa"
+            href="https://wa.me/919425127417?text=Hello%20Vishwakarma%20Furniture%2C%20I%20would%20like%20to%20enquire%20about%20this%20design."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="lb-wa-btn"
+          >Enquire on WhatsApp →</a>
         </figcaption>
       </figure>
     </div>
