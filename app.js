@@ -106,12 +106,12 @@
       side: THREE.DoubleSide,
     });
 
-    // Load real woodgrain door texture onto an interior accent panel behind the glass
+    // Load crisp sunlit architectural courtyard photo behind the 3D glass door
     const texLoader = new THREE.TextureLoader();
-    const acpTex = texLoader.load('./assets/webp/door.webp');
+    const acpTex = texLoader.load('./assets/webp/showcase-window.webp');
     const backPanel = new THREE.Mesh(
-      new THREE.BoxGeometry(3.9, 3.6, 0.08),
-      new THREE.MeshStandardMaterial({ map: acpTex, roughness: 0.55, metalness: 0.08 })
+      new THREE.BoxGeometry(3.96, 3.62, 0.08),
+      new THREE.MeshStandardMaterial({ map: acpTex, roughness: 0.5, metalness: 0.05 })
     );
     backPanel.position.set(0, 0, -0.45);
     backPanel.receiveShadow = true;
